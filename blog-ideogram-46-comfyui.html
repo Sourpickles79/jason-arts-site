@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ideogram 4.6 Dev in ComfyUI: A Local Editing Workflow | Jason Arts Blog</title>
+  <meta name="description" content="Explore Ideogram 4.6 Dev open weights, local ComfyUI workflows and practical checks for image editing.">
+  <meta name="author" content="Jason Arts">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="publish-status" content="scheduled">
+  <meta name="publish-at" content="2026-12-31T09:00:00-06:00">
+  <link rel="canonical" href="https://jasonarts.com/blog-ideogram-46-comfyui">
+  <link rel="alternate" type="application/rss+xml" title="Jason Arts Blog RSS Feed" href="https://jasonarts.com/feed.xml">
+  <meta property="article:published_time" content="2026-12-31T09:00:00-06:00">
+  <meta property="article:section" content="AI Tips">
+  <meta property="og:title" content="Ideogram 4.6 Dev in ComfyUI: A Local Editing Workflow">
+  <meta property="og:description" content="Explore Ideogram 4.6 Dev open weights, local ComfyUI workflows and practical checks for image editing.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jasonarts.com/blog-ideogram-46-comfyui">
+  <meta property="og:image" content="https://jasonarts.com/assets/images/blog-ideogram-46-comfyui.webp">
+  <meta property="og:image:alt" content="A local image-editing workstation with a visual workflow and artwork on screens.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ideogram 4.6 Dev in ComfyUI: A Local Editing Workflow">
+  <meta name="twitter:description" content="Explore Ideogram 4.6 Dev open weights, local ComfyUI workflows and practical checks for image editing.">
+  <meta name="twitter:image" content="https://jasonarts.com/assets/images/blog-ideogram-46-comfyui.webp">
+  <meta name="twitter:image:alt" content="A local image-editing workstation with a visual workflow and artwork on screens.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/css/blog-post.css">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://jasonarts.com/blog-ideogram-46-comfyui#article",
+      "headline": "Ideogram 4.6 Dev in ComfyUI: A Local Editing Workflow",
+      "description": "Explore Ideogram 4.6 Dev open weights, local ComfyUI workflows and practical checks for image editing.",
+      "image": [
+        "https://jasonarts.com/assets/images/blog-ideogram-46-comfyui.webp"
+      ],
+      "datePublished": "2026-12-31T09:00:00-06:00",
+      "dateModified": "2026-12-31T09:00:00-06:00",
+      "articleSection": "AI Tips",
+      "keywords": [
+        "Ideogram 4.6 ComfyUI",
+        "Ideogram 4.6 Dev",
+        "open-weight image editing",
+        "local AI workflow"
+      ],
+      "wordCount": 736,
+      "timeRequired": "PT4M",
+      "author": {
+        "@type": "Person",
+        "name": "Jason Arts",
+        "url": "https://jasonarts.com/about"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Jason Arts",
+        "url": "https://jasonarts.com/"
+      },
+      "mainEntityOfPage": "https://jasonarts.com/blog-ideogram-46-comfyui"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jasonarts.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://jasonarts.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ideogram 4.6 Dev in ComfyUI: A Local Editing Workflow",
+          "item": "https://jasonarts.com/blog-ideogram-46-comfyui"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="blog-post">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Jason Arts home"><img src="assets/images/jason-arts-logo.jpg" alt="" aria-hidden="true"><small>Jason Arts</small></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/ai">AI</a>
+      <a href="/blog">Blog</a>
+      <a href="/channels">Channels</a>
+      <a href="/books">Books</a>
+      <a href="/about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="pill" href="/portfolio">View Portfolio <span aria-hidden="true">-&gt;</span></a>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top:140px;">
+      <div class="post-header">
+        <div class="blog-meta">
+          <span>AI Tips</span><span class="dot">&middot;</span><span>December 31, 2026</span>
+        </div>
+        <h1>Ideogram 4.6 Dev in ComfyUI: A Local Editing Workflow</h1>
+      </div>
+
+      <div class="post-cover"><img src="assets/images/blog-ideogram-46-comfyui.webp" alt="A local image-editing workstation with a visual workflow and artwork on screens."></div>
+
+      <article class="post-body">
+        <p>For an artist refining a visual idea, the difficult edit is often the small one. Change a jacket, preserve the face, keep the camera position, and do not redesign the rest of the scene. Ideogram 4.6 Dev brings an open-weight image model into that conversation, with a workflow that can run on your own hardware when your setup supports it.</p>
+
+        <p>Ideogram announced the open-weight release on December 9, 2026. Its <a href="https://www.youtube.com/watch?v=JVjWdP5i2dQ" target="_blank" rel="noopener">official introduction</a> describes image generation, multi-turn editing, and multiple weight formats. ComfyUI also documents <a href="https://blog.comfy.org/p/ideogram-46-open-weights-are-now" target="_blank" rel="noopener">native workflow support</a>. The model's original hosted release and its later open-weight release are separate events, and a local workflow is not the same thing as a hosted partner node.</p>
+
+        <h2>What open weights make possible</h2>
+
+        <p>Open weights allow a creator to download and run a model in a compatible environment rather than sending every request to a hosted service. That can give you more control over the workflow and files, but it also means your computer must have the required resources and software. Check the current model card, license, hardware requirements, and dependencies before installing or using the model for commercial work.</p>
+
+        <p>Ideogram describes full-precision and smaller formats in its launch materials. A particular format fitting on a stated GPU is not a guarantee that every local setup will run at a particular speed or quality. Resolution, memory used by other components, and the rest of the workflow matter too.</p>
+
+        <h2>Start with an existing workflow</h2>
+
+        <p>If you are new to a model in ComfyUI, begin with the official template and read its instructions before building a larger graph. Confirm that the required model files, text encoder, and other components are installed in the correct locations. Save a copy of a working graph before changing it.</p>
+
+        <p>Run a small, representative image first. The goal is to confirm that the graph loads, the result is saved, and the edit behaves as expected. If the system runs out of memory, consult the current documentation for supported formats and settings instead of assuming a third-party recipe is compatible with your installation.</p>
+
+        <h2>Make one edit and inspect it</h2>
+
+        <p>Imagine a concept image with a figure in a blue coat against an approved background. A first edit could change the coat to a muted green while preserving the figure's face, pose, and the environment. Compare the result with the original at full size. Look at hands, fabric edges, hair, and nearby objects, not just the color.</p>
+
+        <p>Then try a second small edit on a copy of the accepted result. Keep the starting image and every approved step. If the face or background drifts after several changes, the saved versions make it possible to return to the last useful result and adjust the next instruction.</p>
+
+        <h2>Understand reference and preservation controls</h2>
+
+        <p>ComfyUI's documentation describes workflow nodes for references and for restoring portions of an image outside an edited area. Those controls can be helpful when the rest of an approved image must remain stable. Read the current template notes carefully: a node's presence does not mean every creative decision has been verified automatically.</p>
+
+        <p>Inspect seams, soft edges, reflections, and shadows after a localized change. If an object is added or removed, the image may need surrounding details to make visual sense. A preserved pixel area and a coherent final composition are related but different review questions.</p>
+
+        <h2>Keep the project organized</h2>
+
+        <p>Before sharing a workflow, remove personal files or paths that another person does not need. Check whether third-party custom nodes are still maintained and match the version of ComfyUI in use. A short README listing the files and steps makes a local project easier to reproduce without silently changing an existing setup.</p>
+
+        <p>Store the graph, source images, model version, and selected outputs together in a project folder. Do not overwrite approved source files. When a workflow is shared, include the model and dependency information a collaborator needs, while respecting any licensing restrictions.</p>
+
+        <p>For character or product work, identify which reference establishes the approved identity and what can change. The <a href="https://jasonarts.com/blog-organize-ai-art-references" target="_blank" rel="noopener">AI reference organization guide</a> is a useful starting point for that record.</p>
+
+        <h2>A local option worth testing</h2>
+
+        <p>Ideogram 4.6 Dev is interesting because it gives creators another way to explore image generation and revision in a local ComfyUI workflow. Start small, verify the current license and requirements, and judge the results against a real project brief. Explore the <a href="https://jasonarts.com/ai" target="_blank" rel="noopener">AI work collection</a> for more creative projects.</p>
+      </article>
+
+      
+
+      <div class="post-cta">
+        <p>Explore more original creative work from Jason Arts.</p>
+        <a class="button primary" href="https://jasonarts.com/ai">Explore the Work</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brand"><img src="assets/images/jason-arts-logo.jpg" alt="" aria-hidden="true"><small>Jason Arts</small></div>
+    <p>© <span id="year"></span> Jason Arts. All rights reserved.</p>
+  </footer>
+  <script src="assets/js/header.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

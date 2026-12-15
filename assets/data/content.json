@@ -788,6 +788,150 @@
   ],
   "blogPosts": [
     {
+      "slug": "flux-31-image-creative-work",
+      "title": "FLUX 3.1 Image: Targeted Edits for Creative Work",
+      "excerpt": "Explore FLUX 3.1 Image for masked edits, visual references and practical product and concept image workflows.",
+      "category": "AI Tips",
+      "cover": "assets/images/blog-flux-31-image-creative-work.webp",
+      "date": "2027-01-07",
+      "publishAt": "2027-01-07T09:00:00-06:00",
+      "status": "scheduled",
+      "url": "/blog-flux-31-image-creative-work",
+      "seo": {
+        "title": "FLUX 3.1 Image: Targeted Edits for Creative Work",
+        "description": "Explore FLUX 3.1 Image for masked edits, visual references and practical product and concept image workflows.",
+        "targetKeyword": "FLUX 3.1 Image",
+        "secondaryKeywords": [
+          "FLUX image editing",
+          "masked AI edits",
+          "product visualization"
+        ],
+        "coverAlt": "A product-render workspace shows a lamp and material swatches on a monitor.",
+        "socialTitle": "FLUX 3.1 Image: Targeted Edits for Creative Work",
+        "socialDescription": "Explore FLUX 3.1 Image for masked edits, visual references and practical product and concept image workflows."
+      }
+    },
+    {
+      "slug": "gemini-4-neon-creative-work",
+      "title": "Gemini 4 Neon: What Creators Should Know",
+      "excerpt": "Explore Gemini 4 Neon for creative briefs, visual references and reviewable multi-step work, with practical checks.",
+      "category": "AI Tips",
+      "cover": "assets/images/blog-gemini-4-neon-creative-work.webp",
+      "date": "2027-01-04",
+      "publishAt": "2027-01-04T09:00:00-06:00",
+      "status": "scheduled",
+      "url": "/blog-gemini-4-neon-creative-work",
+      "seo": {
+        "title": "Gemini 4 Neon: What Creators Should Know",
+        "description": "Explore Gemini 4 Neon for creative briefs, visual references and reviewable multi-step work, with practical checks.",
+        "targetKeyword": "Gemini 4 Neon",
+        "secondaryKeywords": [
+          "Google Gemini Neon",
+          "AI creative workflow",
+          "visual design"
+        ],
+        "coverAlt": "A creative desk with abstract forms, sketches and digital design tools.",
+        "socialTitle": "Gemini 4 Neon: What Creators Should Know",
+        "socialDescription": "Explore Gemini 4 Neon for creative briefs, visual references and reviewable multi-step work, with practical checks."
+      }
+    },
+    {
+      "slug": "ideogram-46-comfyui",
+      "title": "Ideogram 4.6 Dev in ComfyUI: A Local Editing Workflow",
+      "excerpt": "Explore Ideogram 4.6 Dev open weights, local ComfyUI workflows and practical checks for image editing.",
+      "category": "AI Tips",
+      "cover": "assets/images/blog-ideogram-46-comfyui.webp",
+      "date": "2026-12-31",
+      "publishAt": "2026-12-31T09:00:00-06:00",
+      "status": "scheduled",
+      "url": "/blog-ideogram-46-comfyui",
+      "seo": {
+        "title": "Ideogram 4.6 Dev in ComfyUI: A Local Editing Workflow",
+        "description": "Explore Ideogram 4.6 Dev open weights, local ComfyUI workflows and practical checks for image editing.",
+        "targetKeyword": "Ideogram 4.6 ComfyUI",
+        "secondaryKeywords": [
+          "Ideogram 4.6 Dev",
+          "open-weight image editing",
+          "local AI workflow"
+        ],
+        "coverAlt": "A local image-editing workstation with a visual workflow and artwork on screens.",
+        "socialTitle": "Ideogram 4.6 Dev in ComfyUI: A Local Editing Workflow",
+        "socialDescription": "Explore Ideogram 4.6 Dev open weights, local ComfyUI workflows and practical checks for image editing."
+      }
+    },
+    {
+      "slug": "midjourney-v9-for-artists",
+      "title": "Midjourney V9: What Artists Should Know",
+      "excerpt": "Explore Midjourney V9 prompt following, the 4K upscaler, tiling and practical checks for creative projects.",
+      "category": "AI Tips",
+      "cover": "assets/images/blog-midjourney-v9-for-artists.webp",
+      "date": "2026-12-28",
+      "publishAt": "2026-12-28T09:00:00-06:00",
+      "status": "scheduled",
+      "url": "/blog-midjourney-v9-for-artists",
+      "seo": {
+        "title": "Midjourney V9: What Artists Should Know",
+        "description": "Explore Midjourney V9 prompt following, the 4K upscaler, tiling and practical checks for creative projects.",
+        "targetKeyword": "Midjourney V9",
+        "secondaryKeywords": [
+          "Midjourney version 9",
+          "Midjourney 4K",
+          "AI art workflow"
+        ],
+        "coverAlt": "A fantasy landscape appears on a monitor above an open artist’s sketchbook.",
+        "socialTitle": "Midjourney V9: What Artists Should Know",
+        "socialDescription": "Explore Midjourney V9 prompt following, the 4K upscaler, tiling and practical checks for creative projects."
+      }
+    },
+    {
+      "slug": "nano-banana-3-image-editing",
+      "title": "Nano Banana 3: More Control Over AI Image Editing",
+      "excerpt": "Explore Nano Banana 3 for targeted edits, image references, character consistency and practical creative review.",
+      "category": "AI Tips",
+      "cover": "assets/images/blog-nano-banana-3-image-editing.webp",
+      "date": "2026-12-24",
+      "publishAt": "2026-12-24T09:00:00-06:00",
+      "status": "scheduled",
+      "url": "/blog-nano-banana-3-image-editing",
+      "seo": {
+        "title": "Nano Banana 3: More Control Over AI Image Editing",
+        "description": "Explore Nano Banana 3 for targeted edits, image references, character consistency and practical creative review.",
+        "targetKeyword": "Nano Banana 3",
+        "secondaryKeywords": [
+          "Google AI image editing",
+          "AI image references",
+          "character consistency"
+        ],
+        "coverAlt": "An artist works on a fantasy forest image on a digital display.",
+        "socialTitle": "Nano Banana 3: More Control Over AI Image Editing",
+        "socialDescription": "Explore Nano Banana 3 for targeted edits, image references, character consistency and practical creative review."
+      }
+    },
+    {
+      "slug": "kling-45-preview-filmmaking",
+      "title": "Kling 4.5 Preview: What It Means for AI Filmmaking",
+      "excerpt": "Explore Kling 4.5 Preview, longer AI video, camera direction, references and practical checks for a filmmaking workflow.",
+      "category": "AI Video / Shorts",
+      "cover": "assets/images/blog-kling-45-preview-filmmaking.webp",
+      "date": "2026-12-21",
+      "publishAt": "2026-12-21T09:00:00-06:00",
+      "status": "scheduled",
+      "url": "/blog-kling-45-preview-filmmaking",
+      "seo": {
+        "title": "Kling 4.5 Preview: What It Means for AI Filmmaking",
+        "description": "Explore Kling 4.5 Preview, longer AI video, camera direction, references and practical checks for a filmmaking workflow.",
+        "targetKeyword": "Kling 4.5 Preview",
+        "secondaryKeywords": [
+          "Kling 4.5 video",
+          "AI filmmaking",
+          "AI video generation"
+        ],
+        "coverAlt": "A video camera and storyboard in a cinematic studio.",
+        "socialTitle": "Kling 4.5 Preview: What It Means for AI Filmmaking",
+        "socialDescription": "Explore Kling 4.5 Preview, longer AI video, camera direction, references and practical checks for a filmmaking workflow."
+      }
+    },
+    {
       "slug": "happywan-ai-filmmaking",
       "title": "HappyWan: What the New AI Video Model Means for Filmmakers",
       "excerpt": "Explore HappyWan’s longer AI video, reference inputs and editing features through a practical filmmaking workflow.",
