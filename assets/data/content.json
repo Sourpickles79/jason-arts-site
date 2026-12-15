@@ -788,6 +788,54 @@
   ],
   "blogPosts": [
     {
+      "slug": "happywan-ai-filmmaking",
+      "title": "HappyWan: What the New AI Video Model Means for Filmmakers",
+      "excerpt": "Explore HappyWan’s longer AI video, reference inputs and editing features through a practical filmmaking workflow.",
+      "category": "AI Video / Shorts",
+      "cover": "assets/images/blog-happywan-ai-filmmaking.webp",
+      "date": "2026-12-18",
+      "publishAt": "2026-12-18T09:00:00-06:00",
+      "status": "scheduled",
+      "url": "/blog-happywan-ai-filmmaking",
+      "seo": {
+        "title": "HappyWan: What the New AI Video Model Means for Filmmakers",
+        "description": "Explore HappyWan’s longer AI video, reference inputs and editing features through a practical filmmaking workflow.",
+        "targetKeyword": "HappyWan AI video",
+        "secondaryKeywords": [
+          "HappyWan video model",
+          "AI filmmaking",
+          "AI video references"
+        ],
+        "coverAlt": "A filmmaking workspace with a video camera, storyboard and landscape footage on an editing monitor.",
+        "socialTitle": "HappyWan: What the New AI Video Model Means for Filmmakers",
+        "socialDescription": "Explore HappyWan’s longer AI video, reference inputs and editing features through a practical filmmaking workflow."
+      }
+    },
+    {
+      "slug": "gpt-63-astra-creative-work",
+      "title": "GPT-6.3 Astra for Creators: What’s New and the 6.5 Rumors",
+      "excerpt": "Explore GPT-6.3 Astra for visual design, coding and creative workflows, plus what is and is not confirmed about GPT-6.5 rumors.",
+      "category": "AI Tips",
+      "cover": "assets/images/blog-gpt-63-astra-creative-work.webp",
+      "date": "2026-12-15",
+      "publishAt": "2026-12-15T08:25:00-06:00",
+      "status": "published",
+      "url": "/blog-gpt-63-astra-creative-work",
+      "seo": {
+        "title": "GPT-6.3 Astra for Creators: What’s New and the 6.5 Rumors",
+        "description": "Explore GPT-6.3 Astra for visual design, coding and creative workflows, plus what is and is not confirmed about GPT-6.5 rumors.",
+        "targetKeyword": "GPT-6.3 Astra",
+        "secondaryKeywords": [
+          "GPT-6.5 rumors",
+          "AI creative workflow",
+          "GPT-6.3 release"
+        ],
+        "coverAlt": "An artist’s workstation with a sketchbook, digital artwork and a responsive website design across screens.",
+        "socialTitle": "GPT-6.3 Astra for Creators: What’s New and the 6.5 Rumors",
+        "socialDescription": "Explore GPT-6.3 Astra for visual design, coding and creative workflows, plus what is and is not confirmed about GPT-6.5 rumors."
+      }
+    },
+    {
       "slug": "product-idea-to-visualization",
       "title": "From Product Idea to Polished Visualization",
       "excerpt": "Follow a product visualization from the first brief and blockout through materials, lighting and final review.",
