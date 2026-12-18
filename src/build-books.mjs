@@ -55,15 +55,18 @@ for(const b of books){
  const graph={'@type':'Book',name:b.title,author,url:origin+path,image:origin+'/'+b.cover,description,inLanguage:'en',sameAs:b.buyUrl,identifier:{'@type':'PropertyValue',propertyID:'ASIN',value:id},bookFormat:formats.map(x=>'https://schema.org/'+x)}
  const image=(i)=>art+slug+'-'+(i+1)+'.webp'
  const faq=[[q,a],['Who is this book for?',isKid?'Children ages 3–6 can search the pictures with a grown-up. A child can point to each object before they can read the clues.':'This '+b.type.toLowerCase()+' is for '+b.age.toLowerCase()+'. '+(b.type==='Puzzle Book'?'Open a sample to check the grid size.':'Use the samples to check the level of detail.')]]
- write('.'+path+'.html',meta(path,b.title,b.description,b.cover,'book',graph)+start+`
+ const ink=['#125150','#80354b','#86412b','#793453','#433b79','#245347','#5a4828','#284774','#413971','#742936'][books.indexOf(b)]||'#254853'
+ const [main,sub]=b.title.split(': ')
+ write('.'+path+'.html',meta(path,b.title,b.description,b.cover,'book',graph)+'<link rel="stylesheet" href="/assets/css/edition.css"><script defer src="/assets/js/reader.js"></script>'+start.replace('<main ',`<main style="--ink:${ink};--scene:url('${image(isKid?1:0)}')" `)+`
  <section class="edition">
-  <img class="jacket" src="/${b.cover}" width="900" height="900" fetchpriority="high" alt="${e(b.title)} cover">
+  <div class="cover-shadow"><img class="jacket" src="/${b.cover}" width="900" height="900" fetchpriority="high" alt="${e(b.title)} cover"></div>
   <div><p class="eyebrow">${e(b.type)} · ${e(b.age)}</p>
-  <h1>${e(b.title)}</h1><p class="byline">By <a href="/about">Jason Arts Johnson</a></p>
+  <h1>${e(main)}${sub?`: <em>${e(sub)}</em>`:''}</h1><p class="byline">By <a href="/about">Jason Arts Johnson</a></p>
   <p>${e(b.description)}</p><p class="edition-facts">${e(b.pages)} &nbsp; / &nbsp; ${e(b.format)}</p>
   <div class="actions">${purchase} ${link('#samples','Look inside ↓')}</div>
   <small>Choose your format and see current pricing on Amazon.</small></div>
  </section>
+ <dialog id="reader" aria-label="Inside the book"><nav aria-label="Sample controls"><button class="prev" aria-label="Previous sample">←</button><output aria-live="polite"></output><button class="next" aria-label="Next sample">→</button><button class="zoom">Zoom in</button><button class="close">Close</button></nav><div class="stage"><img alt=""></div></dialog>
  <section id="samples" class="chapter"><p class="eyebrow">Inside the book</p><h2>${e(hook)}</h2>
  <p>${e(description)}</p><div class="samples">${captions.map((cap,i)=>`<a href="${image(i)}" class="sample"><img loading="lazy" src="${image(i)}" alt="${e(cap)}"><span>Enlarge page ${i+1} ↗</span></a>`).join('')}</div>
  <aside class="prompt"><h3>${isKid?'Try this together':'Try this on your first page'}</h3><p>${e(tip)}</p>${isKid?`<div class="actions">${link(activity,'Free Corgo activities')} ${link('/corgo/','Play the game')}</div>`:''}</aside></section>

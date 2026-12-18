@@ -1,0 +1,44 @@
+.edition{position:relative;isolation:isolate;padding:40px 0 64px}
+.edition:before{content:'';position:absolute;inset:-200px calc((100% - 100vw)/2) 0;background:linear-gradient(90deg,#07111430,#071114ee 55%,#080c0e 96%),linear-gradient(0deg,#080c0e,transparent 35%,#080c0eaa),var(--scene) left 43%/68% auto no-repeat,var(--ink);z-index:-1}
+.shelf-page{overflow-x:clip;background:#080c0e}
+.shelf-page main>.back{position:relative;z-index:1;color:#fff;background:#081315cf;padding:9px 17px;border-radius:30px}
+.edition .jacket{width:88%;justify-self:center;border-radius:50%;box-shadow:none;mask-image:radial-gradient(ellipse,#000 54%,transparent 71%)}
+.edition h1 em{display:block;color:#ffd28b;font-size:.78em;margin-top:.16em}
+.shelf-page .edition .eyebrow{display:inline-block;padding:8px 15px;background:var(--ink);color:white;border-radius:25px;letter-spacing:.13em;font-size:12px}
+.edition .byline{font-style:italic;font-family:Georgia,serif}
+#samples{background:#fff6e3;color:#1b3031;border:0;border-radius:24px;padding:clamp(16px,4vw,54px);margin-bottom:52px}
+.shelf-page #samples p:not(.eyebrow){color:#36494a;margin:10px 0}
+#samples .eyebrow{color:var(--ink)}
+#samples .samples{background:#fff;align-items:stretch;gap:0;position:relative;box-shadow:0 10px 22px #41260f30;border-radius:12px;overflow:hidden}
+#samples .samples:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,#29190029 49.8%,#29190055 50%,#29190020 50.3%,transparent 54%);pointer-events:none}
+#samples .sample{border:0;background:white;padding:0;border-radius:0;display:flex;flex-direction:column;justify-content:space-between;cursor:zoom-in}
+#samples .sample img{border-radius:0;max-height:none;display:block;margin:auto}
+#samples .sample span{color:var(--ink);text-align:center;font-weight:bold;margin:0;padding:15px}
+#samples .sample:hover span{text-decoration:underline}
+#samples .prompt{background:transparent;border:0;border-top:1px solid #1b303136;padding:24px 0 0;border-radius:0}
+#samples .secondary{color:#193334;border-color:#193334}
+#samples .secondary:hover{background:#ffe2ab}
+#reader{width:min(96vw,1150px);max-width:100%;background:#102022;border:0;padding:0;color:white;border-radius:16px}
+#reader::backdrop{background:#000e}
+body:has(#reader[open]){overflow:hidden}
+.stage{height:72dvh;overflow:auto}
+.stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;display:block}
+.stage.large img{width:max(150%,920px);height:auto;max-width:none;cursor:zoom-out}
+#reader nav{display:flex;align-items:center;justify-content:center;gap:1vw;padding:10px 4px}
+#reader button{font:600 14px system-ui;color:white;border:1px solid #ffffff45;background:#213739;border-radius:24px;padding:10px;cursor:pointer;min-width:42px}
+#reader button:hover{background:#44585a}
+#reader output{margin:0 5px}
+@media(max-width:900px){.edition:before{background:linear-gradient(0deg,#080c0e 46%,#080c0e22 78%,#080c0e),var(--scene) center top/cover no-repeat,var(--ink)}.edition .jacket{width:min(70%,300px)}}
+@media(max-width:600px){#samples .samples{display:block}#samples .samples:after{display:none}#samples .sample+.sample{border-top:2px solid #eee}.edition .jacket{width:210px}.edition{gap:8px}.edition h1{font-size:34px}.edition .byline{margin:4px 0}.edition:before{inset-block-start:-90px;background-size:100% 100%,auto 440px,auto}}
+
+.edition .jacket{border-radius:0;mask-image:none}.edition .eyebrow{align-self:flex-start}.edition .cover-shadow{display:grid;filter:drop-shadow(0 18px 16px #0009)}
+.edition .jacket[src="/assets/images/cover-ispy-corgo-pawsome.webp"]{clip-path:polygon(26% 12%,29.5% 11%,76.5% 14.5%,76.5% 83%,29.5% 88.5%,26% 87.5%)}
+.edition .jacket[src="/assets/images/cover-ispy-corgo-toy-hunt.webp"]{clip-path:polygon(27% 13.5%,30.5% 12.5%,75.5% 16%,75.5% 82%,30.5% 87%,27% 86%)}
+.edition .jacket[src="/assets/images/cover-dazzling-dachshunds.webp"]{clip-path:polygon(25.5% 9%,29% 8%,78.5% 12.5%,78.5% 86%,29% 91.5%,25.5% 90.5%)}
+.edition .jacket[src="/assets/images/cover-super-ultra-kawaii.webp"]{clip-path:polygon(25.5% 7.5%,27% 6.5%,78% 9.5%,78% 87.5%,27% 91%,25.5% 90%)}
+.edition .jacket[src="/assets/images/cover-whisker-wonderland.webp"]{clip-path:polygon(23.5% 8.5%,25.5% 7.5%,78.5% 6.5%,78.5% 86%,25.5% 92%,23.5% 91%)}
+.edition .jacket[src="/assets/images/cover-serene-scenes.webp"]{clip-path:polygon(24% 11%,27.5% 10%,76.5% 14%,76.5% 85.5%,27.5% 91%,24% 90%)}
+.edition .jacket[src="/assets/images/cover-tranquil-corgi-patterns.webp"]{clip-path:polygon(25.5% 10%,29% 9%,77% 13.5%,77% 84.5%,29% 90%,25.5% 89%)}
+.edition .jacket[src="/assets/images/cover-sudoku-travel.webp"]{clip-path:polygon(30% 11%,33% 10%,78% 13.5%,78% 84%,33% 88.5%,30% 87.5%)}
+.edition .jacket[src="/assets/images/cover-sudoku-888.webp"]{clip-path:polygon(27.5% 11.5%,30.5% 10.5%,77.5% 14.5%,77.5% 85%,30.5% 90%,27.5% 89%)}
+.edition .jacket[src="/assets/images/cover-variety-puzzle.webp"]{clip-path:polygon(24.5% 8%,28.5% 7%,79.5% 11%,79.5% 88%,28.5% 92%,24.5% 91%)}
