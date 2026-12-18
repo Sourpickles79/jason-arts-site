@@ -22,6 +22,7 @@
       "/books",
       "/books.html",
       "/books/",
+      "/books/*",
       "/ai",
       "/ai.html",
       "/ai/",

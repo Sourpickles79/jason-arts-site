@@ -40,3 +40,6 @@
 .amazon-banner-books img:nth-child(3) { clip-path: polygon(24.5% 7%, 28.4% 6.7%, 79.5% 12.8%, 79.5% 87.6%, 28.4% 92%, 24.5% 91%); }
 @media (max-width: 760px) { .amazon-banner-inner { grid-template-columns: minmax(0,1fr); gap: 20px; } .amazon-banner-books { max-width: 520px; width: 100%; } }
 @media (max-width: 420px) { .amazon-banner-button { width: 100%; text-align: center; } }
+
+.book-feature-copy .book-more { margin: 10px 0 0 10px; }
+@media(max-width:600px){.book-feature-copy .button{width:100%}.book-feature-copy .book-more{margin-left:0}}

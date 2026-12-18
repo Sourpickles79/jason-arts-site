@@ -10,6 +10,7 @@ export function pagePath(value) {
   if (typeof value !== 'string' || value.length > 180 || !value.startsWith('/')) return null;
   let path = value.split(/[?#]/)[0].toLowerCase().replace(/\/+/g, '/').replace(/\/index\.html?$/, '').replace(/\.html?$/, '').replace(/\/$/, '') || '/';
   if (/^\/(?:|about|ai|apps|blog|books|channels|cozy|creative-services|game|music|orb|portfolio|corgo)$/.test(path)) return path;
+  if (/^\/books\/[a-z0-9-]{1,80}$/.test(path)) return path;
   if (/^\/blog-[a-z0-9-]{1,120}$/.test(path)) return path;
   if (/^\/demos\/(bookstore|home-renovation|law-office|pizzeria)(\/(events|projects|practice-areas|menu))?$/.test(path)) return path;
   return null;

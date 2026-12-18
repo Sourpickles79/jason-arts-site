@@ -32,6 +32,10 @@ export default {
     if (url.pathname === "/api/channel-videos") return handleChannelApi(request, env);
     if (request.method === "GET" || request.method === "HEAD") {
       const page = url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+      if (url.protocol === "http:" && url.hostname === "jasonarts.com" && (page === "/books" || page.startsWith("/books/"))) {
+        url.protocol = "https:";
+        return Response.redirect(url.href, 301);
+      }
       if (["/", "/portfolio", "/books", "/ai"].includes(page)) return handleShowcase(request, env);
       if (["/music", "/cozy", "/orb"].includes(page)) return handleChannelPage(request, env, page.slice(1));
     }

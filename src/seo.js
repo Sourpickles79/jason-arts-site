@@ -1,5 +1,6 @@
+import { titles } from './book-list.js';
 const ORIGIN = 'https://jasonarts.com';
-const MAIN_PAGES = ['/', '/portfolio', '/books', '/channels', '/blog', '/apps', '/ai', '/music', '/cozy', '/orb', '/about', '/creative-services', '/corgo/'];
+const MAIN_PAGES = ['/', '/portfolio', '/books', '/channels', '/blog', '/apps', '/ai', '/music', '/cozy', '/orb', '/about', '/creative-services', '/corgo/', '/books/corgo-activities', ...Object.values(titles).map(([slug])=>'/books/'+slug)];
 
 export function canonicalSiteUrl(value) {
   const url = new URL(value, ORIGIN + '/');
