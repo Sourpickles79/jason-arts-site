@@ -10,7 +10,7 @@
   function init() {
     // Interactive effects belong exclusively to the landing-page hero.
     const hero = document.querySelector(".hero");
-    if (!hero) return;
+    if (!hero || reduced) return;
 
     const img = hero.querySelector("picture img") || hero.querySelector(":scope > img") || hero.querySelector("img");
     const effect = hero.dataset.heroEffect || "rain";
@@ -24,7 +24,7 @@
 
     let W = 0, H = 0, dpr = 1;
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, effect === "tv-glow" && window.innerWidth <= 900 ? 1 : 2);
       W = hero.clientWidth;
       H = hero.clientHeight;
       canvas.width = W * dpr;
@@ -35,8 +35,6 @@
     }
     resize();
     window.addEventListener("resize", resize);
-
-    if (reduced) return; // canvas exists but stays still/empty
 
     // ---- Parallax (shared across all variants) ----
     let mx = 0, my = 0, tx = 0, ty = 0;
@@ -58,15 +56,18 @@
 
     // ---- Main loop (shared) ----
     let last = performance.now();
-    let running = true;
+    // The observer is the sole starter. Cancel pending work when out of view.
+    let frame;
     const observer = new IntersectionObserver((entries) => {
-      running = entries[0].isIntersecting;
-      if (running) { last = performance.now(); requestAnimationFrame(tick); }
+      cancelAnimationFrame(frame);
+      if (entries[entries.length - 1].isIntersecting) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
     });
     observer.observe(hero);
 
     function tick(now) {
-      if (!running) return;
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
 
@@ -79,9 +80,8 @@
       ctx.clearRect(0, 0, W, H);
       draw(ctx, dt, now, () => ({ W, H, mx, my, scrollShift }));
 
-      requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
 
     // ================= Rain variant (mountain/marsh scene) =================
     function buildRain() {
@@ -180,6 +180,9 @@
         { x: 1246, y: 630 }, // bottom-right
         { x: 409,  y: 612 }  // bottom-left
       ];
+      // Cache the soft TV outline. Only opacity and position change each frame.
+      const mask = document.createElement("canvas");
+      let maskW, maskH;
       let flicker = 0.7;
       let flickerTarget = 0.7;
       let nextFlickerChange = 0;
@@ -231,20 +234,27 @@
         // Feather the live-screen light inside the TV glass. Drawing a hard
         // clipped fill makes the effect read as a flashing polygon; an inset,
         // blurred fill lets it blend naturally into the pixels of the screen.
-        const featheredPoints = points.map((point) => ({
-          x: point.x + (cx - point.x) * 0.022,
-          y: point.y + (cy - point.y) * 0.032
-        }));
-        ctx.save();
-        ctx.filter = "blur(18px)";
-        ctx.beginPath();
-        ctx.moveTo(featheredPoints[0].x, featheredPoints[0].y);
-        for (let i = 1; i < featheredPoints.length; i++) {
-          ctx.lineTo(featheredPoints[i].x, featheredPoints[i].y);
+        const dx = mx, dy = my + scrollShift;
+        const pad = 80;
+        if (W !== maskW || H !== maskH) {
+          maskW = W;
+          maskH = H;
+          mask.width = W + pad * 2;
+          mask.height = H + pad * 2;
+          const brush = mask.getContext("2d");
+          brush.translate(pad - dx, pad - dy);
+          brush.filter = "blur(18px)";
+          brush.beginPath();
+          for (const point of points) {
+            brush.lineTo(point.x + (cx - point.x) * 0.022, point.y + (cy - point.y) * 0.032);
+          }
+          brush.closePath();
+          brush.fillStyle = "rgb(180, 210, 255)";
+          brush.fill();
         }
-        ctx.closePath();
-        ctx.fillStyle = `rgba(180, 210, 255, ${0.042 * flicker})`;
-        ctx.fill();
+        ctx.save();
+        ctx.globalAlpha = 0.042 * flicker;
+        ctx.drawImage(mask, dx - pad, dy - pad);
         ctx.restore();
 
         // Warm ambient shelf-light breathing, lower corners of the frame

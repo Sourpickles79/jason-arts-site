@@ -48,7 +48,7 @@
   <a class="skip-link" href="#top">Skip to main content</a>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Jason Arts home">
-      <img src="assets/images/jason-arts-logo.jpg" alt="" aria-hidden="true">
+      <img src="assets/images/responsive/jason-arts-logo-132.webp" alt="" aria-hidden="true">
       <small>Jason Arts</small>
     </a>
     <nav class="nav" aria-label="Primary navigation">
@@ -68,8 +68,8 @@
   <main id="top" tabindex="-1">
     <section class="hero" aria-label="Jason Arts portfolio introduction">
       <picture>
-        <source media="(min-width: 760px)">
-        <img alt="">
+        <source media="(max-width: 720px) and (max-aspect-ratio: 3/4)">
+        <img alt="" fetchpriority="high">
       </picture>
       <noscript><img src="assets/images/hero-mountain.webp" alt="Cinematic mountain world used as Jason Arts portfolio hero art" class="hero-noscript-fallback"></noscript>
       <script>
@@ -84,8 +84,8 @@
           const variant = HERO_VARIANTS[Math.floor(Math.random() * HERO_VARIANTS.length)];
           const img = hero.querySelector("picture img") || hero.querySelector("img");
           const source = hero.querySelector("picture source");
+          if (source) source.srcset = variant.image.replace("/images/", "/images/responsive/").replace(".webp", "-720.webp");
           if (img) { img.src = variant.image; img.alt = variant.alt; }
-          if (source) { source.srcset = variant.image; }
           hero.dataset.heroEffect = variant.effect;
         })();
       </script>
@@ -131,10 +131,10 @@
         <button class="filter" data-filter="Planning">Planning</button>
         <button class="filter filter-modeled" data-filter="__modeled__">◆ Modeling</button>
       </div>
-      <div class="portfolio-grid" id="portfolioGrid"><article class="card" data-category="Product Visualization" data-has-video="false" data-modeled="false"><img src="/assets/images/chapel-collection.webp" alt="Chapel Hill Collection - Product Visualization by Jason Arts" loading="lazy"><div class="card-body"><span class="category">Product Visualization</span><h3>Chapel Hill Collection</h3><p>Furniture collection visualized in a lifestyle setting. Jason created the scene, materials, lighting and renders using existing furniture models. Tools: 3ds Max, V-Ray, Photoshop and Deadline.</p></div></article>
-<article class="card" data-category="Product Visualization" data-has-video="false" data-modeled="false"><img src="/assets/images/cooper-credenza.webp" alt="Cooper Credenza - Product Visualization by Jason Arts" loading="lazy"><div class="card-body"><span class="category">Product Visualization</span><h3>Cooper Credenza</h3><p>A lifestyle product visualization of the Cooper Credenza, with scene setup, materials, lighting and rendering by Jason using an existing furniture model. Tools: 3ds Max, V-Ray, Photoshop and Deadline.</p></div></article>
-<article class="card" data-category="Product Visualization" data-has-video="false" data-modeled="false"><img src="/assets/images/quest-gaming-tv.webp" alt="Quest Gaming TV Stand - Product Visualization by Jason Arts" loading="lazy"><div class="card-body"><span class="category">Product Visualization</span><h3>Quest Gaming TV Stand</h3><p>A gaming furniture visualization with scene setup, materials, lighting and rendering by Jason using an existing product model. Tools: 3ds Max, V-Ray, Photoshop and Deadline.</p></div></article>
-<article class="card" data-category="Product Visualization" data-has-video="false" data-modeled="true"><img src="/assets/images/ashby-cabinet-bed.webp" alt="Ashby Cabinet Bed - Product Visualization by Jason Arts" loading="lazy"><div class="card-body"><span class="category">Product Visualization</span><h3>Ashby Cabinet Bed</h3><p>Jason modeled the cabinet bed and created the complete product visualization, including the scene, materials, lighting and final render. Tools: 3ds Max, V-Ray, Photoshop and Deadline.</p></div></article></div><!-- portfolioGrid-end -->
+      <div class="portfolio-grid" id="portfolioGrid"><article class="card" data-category="Product Visualization" data-has-video="false" data-modeled="false"><img src="/assets/images/chapel-collection.webp" srcset="/assets/images/responsive/chapel-collection-480.webp 480w, /assets/images/responsive/chapel-collection-960.webp 960w, /assets/images/chapel-collection.webp 1200w" sizes="(max-width: 900px) 88vw, 35vw" alt="Chapel Hill Collection - Product Visualization by Jason Arts" loading="lazy"><div class="card-body"><span class="category">Product Visualization</span><h3>Chapel Hill Collection</h3><p>Furniture collection visualized in a lifestyle setting. Jason created the scene, materials, lighting and renders using existing furniture models. Tools: 3ds Max, V-Ray, Photoshop and Deadline.</p></div></article>
+<article class="card" data-category="Product Visualization" data-has-video="false" data-modeled="false"><img src="/assets/images/cooper-credenza.webp" srcset="/assets/images/responsive/cooper-credenza-480.webp 480w, /assets/images/responsive/cooper-credenza-960.webp 960w, /assets/images/cooper-credenza.webp 1200w" sizes="(max-width: 900px) 88vw, 35vw" alt="Cooper Credenza - Product Visualization by Jason Arts" loading="lazy"><div class="card-body"><span class="category">Product Visualization</span><h3>Cooper Credenza</h3><p>A lifestyle product visualization of the Cooper Credenza, with scene setup, materials, lighting and rendering by Jason using an existing furniture model. Tools: 3ds Max, V-Ray, Photoshop and Deadline.</p></div></article>
+<article class="card" data-category="Product Visualization" data-has-video="false" data-modeled="false"><img src="/assets/images/quest-gaming-tv.webp" srcset="/assets/images/responsive/quest-gaming-tv-480.webp 480w, /assets/images/responsive/quest-gaming-tv-960.webp 960w, /assets/images/quest-gaming-tv.webp 1200w" sizes="(max-width: 900px) 88vw, 35vw" alt="Quest Gaming TV Stand - Product Visualization by Jason Arts" loading="lazy"><div class="card-body"><span class="category">Product Visualization</span><h3>Quest Gaming TV Stand</h3><p>A gaming furniture visualization with scene setup, materials, lighting and rendering by Jason using an existing product model. Tools: 3ds Max, V-Ray, Photoshop and Deadline.</p></div></article>
+<article class="card" data-category="Product Visualization" data-has-video="false" data-modeled="true"><img src="/assets/images/ashby-cabinet-bed.webp" srcset="/assets/images/responsive/ashby-cabinet-bed-480.webp 480w, /assets/images/responsive/ashby-cabinet-bed-960.webp 960w, /assets/images/ashby-cabinet-bed.webp 1200w" sizes="(max-width: 900px) 88vw, 35vw" alt="Ashby Cabinet Bed - Product Visualization by Jason Arts" loading="lazy"><div class="card-body"><span class="category">Product Visualization</span><h3>Ashby Cabinet Bed</h3><p>Jason modeled the cabinet bed and created the complete product visualization, including the scene, materials, lighting and final render. Tools: 3ds Max, V-Ray, Photoshop and Deadline.</p></div></article></div><!-- portfolioGrid-end -->
     </section>
 
     <section class="section music-section" id="music" aria-labelledby="home-channels-heading">
@@ -144,9 +144,9 @@
         <a class="button secondary" href="/channels">Explore All Channels</a>
       </div>
       <div class="music-feed" id="filmsFeed">
-        <article class="music-row"><img src="assets/images/orb-thumb.webp" alt="The Orb Story" loading="lazy"><div><span class="category">Animated Shorts</span><h3>The Orb Story</h3><p>A cinematic fantasy series following a young Traveler and his horse through a world of mystery and discovery.</p><a class="button secondary" href="/orb">See Full Channel Page</a></div></article>
-        <article class="music-row"><img src="assets/images/music-band-thumb.webp" alt="Jason Arts Records - original music and visual releases" loading="lazy"><div><span class="category">Music Channel</span><h3>Jason Arts Records</h3><p>Original tracks shaped by atmosphere and storytelling, paired with visual releases that give each song a world of its own.</p><a class="button secondary" href="/music">See Full Channel Page</a></div></article>
-        <article class="music-row"><img src="assets/images/sleepzen-thumb.webp" alt="Sleep Zen" loading="lazy"><div><span class="category">ASMR / Sleep</span><h3>Sleep Zen</h3><p>Long-form ambient scenes, from cozy fires and ocean waves to rain-soaked futuristic worlds.</p><a class="button secondary" href="/cozy">See Full Channel Page</a></div></article>
+        <article class="music-row"><img src="assets/images/orb-thumb.webp" srcset="assets/images/responsive/orb-thumb-480.webp 480w, assets/images/responsive/orb-thumb-960.webp 960w, assets/images/orb-thumb.webp 1600w" sizes="(max-width: 900px) 82vw, 440px" alt="The Orb Story" loading="lazy"><div><span class="category">Animated Shorts</span><h3>The Orb Story</h3><p>A cinematic fantasy series following a young Traveler and his horse through a world of mystery and discovery.</p><a class="button secondary" href="/orb">See Full Channel Page</a></div></article>
+        <article class="music-row"><img src="assets/images/music-band-thumb.webp" srcset="assets/images/responsive/music-band-thumb-480.webp 480w, assets/images/responsive/music-band-thumb-960.webp 960w, assets/images/music-band-thumb.webp 1344w" sizes="(max-width: 900px) 82vw, 440px" alt="Jason Arts Records - original music and visual releases" loading="lazy"><div><span class="category">Music Channel</span><h3>Jason Arts Records</h3><p>Original tracks shaped by atmosphere and storytelling, paired with visual releases that give each song a world of its own.</p><a class="button secondary" href="/music">See Full Channel Page</a></div></article>
+        <article class="music-row"><img src="assets/images/sleepzen-thumb.webp" srcset="assets/images/responsive/sleepzen-thumb-480.webp 480w, assets/images/responsive/sleepzen-thumb-960.webp 960w, assets/images/sleepzen-thumb.webp 1600w" sizes="(max-width: 900px) 82vw, 440px" alt="Sleep Zen" loading="lazy"><div><span class="category">ASMR / Sleep</span><h3>Sleep Zen</h3><p>Long-form ambient scenes, from cozy fires and ocean waves to rain-soaked futuristic worlds.</p><a class="button secondary" href="/cozy">See Full Channel Page</a></div></article>
       </div>
     </section>
 
@@ -159,7 +159,7 @@
       <div class="music-feed">
         <article class="music-row">
           <div class="book-mockup" style="--book-accent:#f4b24d">
-            <div class="book-cover"><img src="assets/images/cover-ispy-corgo-pawsome.webp" alt="I Spy with Corgo: A Pawsome Adventure cover"></div>
+            <div class="book-cover"><img src="assets/images/cover-ispy-corgo-pawsome.webp" srcset="assets/images/responsive/cover-ispy-corgo-pawsome-480.webp 480w, assets/images/cover-ispy-corgo-pawsome.webp 900w" sizes="220px" width="900" height="900" loading="lazy" alt="I Spy with Corgo: A Pawsome Adventure cover"></div>
           </div>
           <div>
             <span class="category">Growing Library</span>
@@ -191,7 +191,8 @@
       </div>
     </section>
 
-    <section class="section contact" id="contact">
+    <section class="section contact has-backdrop" id="contact">
+      <img class="contact-backdrop" src="assets/images/finley-fireplace.webp" srcset="assets/images/responsive/finley-fireplace-960.webp 960w, assets/images/finley-fireplace.webp 1200w" sizes="100vw" loading="lazy" alt="">
       <div>
         <p class="eyebrow">Join the journey</p>
         <h2>Let’s build the next world.</h2>
@@ -215,12 +216,12 @@
   </main>
 
   <footer class="footer">
-    <div class="brand"><img src="assets/images/jason-arts-logo.jpg" alt="" aria-hidden="true"><small>Jason Arts</small></div>
+    <div class="brand"><img src="assets/images/responsive/jason-arts-logo-132.webp" alt="" aria-hidden="true"><small>Jason Arts</small></div>
     <p>© <span id="year"></span> Jason Arts. All rights reserved.</p>
   </footer>
 
   <script src="assets/js/header.js"></script>
-  <script src="assets/js/hero-fx.js?v=restored-20261112"></script>
+  <script src="assets/js/hero-fx.js?v=20261218"></script>
   <script src="assets/data/content.js"></script>
   <script src="script.js"></script>
   <script>

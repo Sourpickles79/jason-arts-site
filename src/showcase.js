@@ -2,8 +2,14 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<'
 const asset = value => /^\/?assets\/[a-zA-Z0-9/_.-]+$/.test(value || '') ? '/' + value.replace(/^\//,'') : '';
 const safeLink = value => { try { const u = new URL(value,'https://jasonarts.com'); return ['http:','https:'].includes(u.protocol) ? u.href : '#'; } catch (_) { return '#'; } };
 
-export function portfolioCards(items) {
- return items.map(item=>`<article class="card" data-category="${esc(item.category)}" data-has-video="${Boolean(item.video)}" data-modeled="${Boolean(item.modeled)}">${item.video ? `<video controls preload="none" poster="${esc(asset(item.image))}"><source src="${esc(asset(item.video))}" type="video/mp4"></video>` : `<img src="${esc(asset(item.image))}" alt="${esc(item.title)} - ${esc(item.category)} by Jason Arts" loading="lazy">`}<div class="card-body"><span class="category">${esc(item.category)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></div></article>`).join('\n');
+function cardSources(image, home) {
+ const match = /^\/assets\/images\/(chapel-collection|cooper-credenza|quest-gaming-tv|ashby-cabinet-bed)\.webp$/.exec(asset(image));
+ if (!match) return '';
+ const prefix = '/assets/images/responsive/' + match[1];
+ return ` srcset="${prefix}-480.webp 480w, ${prefix}-960.webp 960w, ${asset(image)} 1200w" sizes="(max-width: 900px) 88vw, ${home ? '35vw' : '29vw'}"`;
+}
+export function portfolioCards(items, home = false) {
+ return items.map(item=>`<article class="card" data-category="${esc(item.category)}" data-has-video="${Boolean(item.video)}" data-modeled="${Boolean(item.modeled)}">${item.video ? `<video controls preload="none" poster="${esc(asset(item.image))}"><source src="${esc(asset(item.video))}" type="video/mp4"></video>` : `<img src="${esc(asset(item.image))}"${cardSources(item.image, home)} alt="${esc(item.title)} - ${esc(item.category)} by Jason Arts" loading="lazy">`}<div class="card-body"><span class="category">${esc(item.category)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></div></article>`).join('\n');
 }
 export function bookCards(items) {
  return items.map((book,index)=>`<article class="book-feature${index%2?' flipped':''}" id="book-${esc((book.buyUrl.match(/\/dp\/([a-zA-Z0-9]+)/)||[])[1] || index)}"><div class="book-mockup large" style="--book-accent:${/^#[a-fA-F0-9]{3,8}$/.test(book.accent||'')?book.accent:'#d8903c'}"><div class="book-cover"><img src="${esc(asset(book.cover))}" alt="${esc(book.title)} cover" loading="lazy"></div></div><div class="book-feature-copy"><span class="category">${esc(book.type)}</span><h2>${esc(book.title)}</h2><p>${esc(book.description)}</p><div class="book-specs"><span>${esc(book.age)}</span><span>${esc(book.pages)}</span><span>${esc(book.format)}</span></div>${book.rating?`<p class="rating-line"><span class="stars">${'★'.repeat(Math.max(0,Math.min(5,Math.round(book.rating))))}${'☆'.repeat(Math.max(0,5-Math.round(book.rating)))}</span> ${Number(book.rating).toFixed(1)}${book.reviewCount?' ('+Number(book.reviewCount)+')':''}</p>`:''}<a class="button primary" href="${esc(safeLink(book.buyUrl))}" target="_blank" rel="noopener">Buy Now</a></div></article>`).join('\n');
@@ -30,7 +36,7 @@ export async function handleShowcase(request,env) {
   if(html.includes('id="portfolioGrid"')) {
    const items = content.portfolio || [];
    const isHome = new URL(request.url).pathname === '/';
-   html=replaceShowcase(html,'portfolioGrid',portfolioCards(isHome ? items.slice(0,4) : items));
+   html=replaceShowcase(html,'portfolioGrid',portfolioCards(isHome ? items.slice(0,4) : items, isHome));
   }
   if(html.includes('id="bookList"'))html=replaceShowcase(html,'bookList',bookCards(content.books||[]));
   if(html.includes('id="aiGrid"')){

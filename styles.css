@@ -338,6 +338,14 @@ h3 { font-size: 26px; }
   cursor: pointer;
   font-family: inherit;
 }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -692,6 +700,24 @@ h3 { font-size: 26px; }
   background:
     linear-gradient(90deg, rgba(7,11,13,.98), rgba(7,11,13,.7)),
     url("assets/images/finley-fireplace.webp") center / cover;
+}
+.contact.has-backdrop {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+}
+.contact-backdrop, .contact.has-backdrop::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.contact.has-backdrop::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(7,11,13,.98), rgba(7,11,13,.7));
 }
 .contact-panel {
   padding: 28px;
@@ -1124,8 +1150,8 @@ h3 { font-size: 26px; }
     flex-wrap: wrap;
   }
   .nav {
-    display: grid;
-    grid-template-columns: repeat(4, max-content);
+    display: flex;
+    flex-wrap: wrap;
     grid-column: auto;
     order: 3;
     width: 100%;
@@ -1133,8 +1159,11 @@ h3 { font-size: 26px; }
     overflow-x: visible;
     white-space: normal;
     padding-top: 8px;
-    gap: 8px 18px;
+    gap: 0 12px;
   }
+  .nav a { line-height: 30px; }
+  .nav::after { content: ""; flex-basis: 100%; order: 1; }
+  .nav a:nth-child(n+6) { order: 2; }
   .pill { display: none; }
   .hero {
     min-height: 100svh;
@@ -1254,7 +1283,6 @@ h3 { font-size: 26px; }
 
 @media (max-width: 520px) {
   h1 { font-size: 46px; }
-  .nav { column-gap: 12px; }
   .hero,
   .subhero,
   .services-hero {
