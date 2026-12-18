@@ -67,6 +67,25 @@ export async function handleAudience(request, env) {
   if (!env.BLOG_LIKES) return reply({ error: 'Audience storage is unavailable.' }, 503);
   const stub = env.BLOG_LIKES.get(env.BLOG_LIKES.idFromName('audience-analytics-v1'));
   if (request.method === 'GET') {
+    // Only the desktop archive signs these short-lived, read-only requests.
+    if (url.searchParams.has('archive')) {
+      const stamp = url.searchParams.get('archive');
+      const cursor = url.searchParams.get('cursor');
+      const since = url.searchParams.get('since');
+      let valid = false;
+      if (/^\d{13}$/.test(stamp) && Math.abs(Date.now() - Number(stamp)) < 120000 &&
+          /^\d{1,15}$/.test(cursor) && /^\d{4}-\d\d-\d\dT\d\d$/.test(since)) {
+        try {
+          const bytes = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+          const key = await crypto.subtle.importKey('spki', bytes('MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmiji9bJxOzOWFE+Eb61AENz0Vn2YJ8RZq2B/JKluqigfDQJBSxBRS62pc9wCwM8mOzH5Dyz2rG56ZS26x+gY7g=='), {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
+          const message = new TextEncoder().encode('jasonarts-archive-v1|' + stamp + '|' + since + '|' + cursor);
+          valid = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,bytes(request.headers.get('X-Archive-Signature') || ''),message);
+        } catch { /* Reject malformed signatures. */ }
+      }
+      if (!valid) return reply({error:'Signed request required.'}, 403);
+      const result = await stub.fetch(new Request('https://audience.internal/archive?cursor=' + cursor + '&since=' + since));
+      return new Response(result.body, {status: result.status, headers: {'Content-Type':'application/json','Cache-Control':'private, no-store'}});
+    }
     const range = ['24h', '7d', '30d'].includes(url.searchParams.get('range')) ? url.searchParams.get('range') : '7d';
     const selected = url.searchParams.get('page') || '';
     if (selected && !pagePath(selected)) return reply({ error: 'Invalid page.' }, 400);
@@ -122,6 +141,12 @@ export async function audienceStore(request, storage, state) {
     state.audienceCleanup = cleanupHour;
   }
   const url = new URL(request.url);
+  if (url.pathname === '/archive') {
+    const rows = sql.exec('SELECT rowid AS seq,hour,page,source,country,device,event,target,n FROM audience_counts WHERE rowid > ? AND hour >= ? ORDER BY rowid LIMIT 1000',
+      Number(url.searchParams.get('cursor')), url.searchParams.get('since')).toArray();
+    return reply({version:1, rows, startedAt:sql.exec("SELECT value FROM audience_meta WHERE key='started'").toArray()[0]?.value,
+      generatedAt:new Date(now).toISOString(), more:rows.length === 1000});
+  }
   if (url.pathname === '/event') {
     const event = await request.json();
     const hour = new Date(now).toISOString().slice(0, 13);
