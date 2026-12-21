@@ -20,10 +20,10 @@
     if (!event.currentTarget.contains(event.relatedTarget)) setNav(false);
   });
   const slides = [
-    ['Velmara　 /　 Brass Ember', 'velmara', '/assets/products/A12.webp'],
-    ['Nordvale　 /　 Arc One', 'nordvale', '/assets/products/B06-leather.webp'],
-    ['Axilume　 /　 M1', 'axilume', '/assets/products/C04-module.webp'],
-    ['Aurevia　 /　 Dew Ritual', 'aurevia', '/demos/aurevia/web/film-cover.webp']
+    ['Velmaraã€€ /ã€€ Brass Ember', 'velmara', '/assets/products/A12.webp'],
+    ['Nordvaleã€€ /ã€€ Arc One', 'nordvale', '/assets/products/B06-leather.webp'],
+    ['Axilumeã€€ /ã€€ M1', 'axilume', '/assets/products/C04-module.webp'],
+    ['Aureviaã€€ /ã€€ Dew Ritual', 'aurevia', '/demos/aurevia/web/film-cover.webp']
   ];
   let active = 0;
   gallery.querySelectorAll('[data-step]').forEach(button => {
@@ -69,6 +69,9 @@
     card.onclick = e => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       e.preventDefault();
+      if (dialog.id === 'work-candle') {
+        history.pushState({...history.state, velmara: {scent: selected}}, '');
+      }
       dialog.showModal();
       if (video) {
         video.poster = video.dataset.poster;
@@ -79,21 +82,94 @@
     dialog.dataset.bound = 'true';
     dialog.querySelector('button').onclick = () => dialog.close();
     dialog.onclick = e => {
-      if (e.target.closest('a')) dialog.close();
+      const link = e.target.closest('a');
+      if (link) {
+        if (link.hash === '#services' && link.pathname === location.pathname) dialog.close();
+        else if (video) {
+          video.pause();
+          history.replaceState({...history.state,film:{id:dialog.id,time:video.currentTime}}, '');
+        }
+        return;
+      }
       if (e.target !== dialog) return;
       const r = dialog.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
     };
-    dialog.onclose = () => video?.pause();
+    dialog.onclose = () => {
+      video?.pause();
+      if (history.state?.film?.id === dialog.id) history.replaceState({...history.state,film:null}, '');
+    };
     window.addEventListener('pagehide', () => video?.pause());
   }
+  // Restore the paused film even if the browser discarded the previous page.
+  window.addEventListener('pageshow', () => {
+    const film = history.state?.film;
+    if (!film) return;
+    const dialog = document.getElementById(film.id);
+    const video = dialog?.querySelector('video');
+    if (!video || dialog.open) return;
+    dialog.showModal();
+    video.poster = video.dataset.poster;
+    video.preload = 'auto';
+    video.currentTime = film.time;
+  });
   const choices = gallery.querySelectorAll('.scent-picker button');
-  choices.forEach((b,i) => b.onclick = () => {
+  let selected = 0;
+  function pick(i) {
+    selected = i;
+    const b = choices[i];
     choices.forEach(el => el.setAttribute('aria-pressed', el === b));
     const image = gallery.querySelector('.scent-photo');
     image.src = '/assets/products/A13-' + i + '.webp';
     image.alt = b.textContent + ' in a ' + ['living room','spa','reading nook'][i];
     gallery.querySelector('[data-pack]').href = '/assets/products/' + (i ? 'A10-' + i : 'A05') + '.webp';
     gallery.querySelector('[data-print]').href = '/assets/products/Print' + i + '.webp';
+  }
+  const candle = document.getElementById('work-candle');
+  const art = document.getElementById('candle-art');
+  const links = [...candle.querySelectorAll('a[href$=".webp"]')];
+  choices.forEach((button,i) => button.onclick = () => {
+    pick(i);
+    history.replaceState({...history.state,velmara:{scent:i}}, '');
   });
+
+  function restore() {
+    const view = history.state?.velmara;
+    if (!view || view.detail == null) art.close();
+    if (!view) {
+      candle.close();
+      return;
+    }
+    if (selected !== view.scent) pick(view.scent);
+    if (!candle.open) candle.showModal();
+    const link = links[view.detail];
+    if (!link) return;
+    const label = link.textContent + (view.detail === 2 ? '' : ' Â· ' + choices[selected].textContent);
+    art.querySelector('h3').textContent = label;
+    const image = art.querySelector('img');
+    image.alt = 'Velmara ' + label;
+    image.src = link.href;
+    if (!art.open) art.showModal();
+  }
+  links.forEach((link,detail) => {
+    link.setAttribute('aria-haspopup','dialog');
+    link.onclick = e => {
+      e.preventDefault();
+      link.focus({preventScroll:true});
+      history.pushState({...history.state,velmara:{scent:selected,detail}}, '');
+      restore();
+    };
+  });
+  // Button, Escape, backdrop and browser Back all unwind the same stack.
+  for (const panel of [art,candle]) {
+    panel.querySelector('button[autofocus]').onclick = () => history.back();
+    panel.oncancel = e => { e.preventDefault(); history.back(); };
+    panel.onclick = e => {
+      if (e.target !== panel) return;
+      const r = panel.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) history.back();
+    };
+  }
+  window.addEventListener('popstate', restore);
+  restore();
 })();
