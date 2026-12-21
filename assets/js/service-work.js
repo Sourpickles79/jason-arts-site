@@ -20,10 +20,10 @@
     if (!event.currentTarget.contains(event.relatedTarget)) setNav(false);
   });
   const slides = [
-    ['Velmaraã€€ /ã€€ Brass Ember', 'velmara', '/assets/products/A12.webp'],
-    ['Nordvaleã€€ /ã€€ Arc One', 'nordvale', '/assets/products/B06-leather.webp'],
-    ['Axilumeã€€ /ã€€ M1', 'axilume', '/assets/products/C04-module.webp'],
-    ['Aureviaã€€ /ã€€ Dew Ritual', 'aurevia', '/demos/aurevia/web/film-cover.webp']
+    ['Velmara　 /　 Brass Ember', 'velmara', '/assets/products/A12.webp'],
+    ['Nordvale　 /　 Arc One', 'nordvale', '/assets/products/B06-leather.webp'],
+    ['Axilume　 /　 M1', 'axilume', '/assets/products/C04-module.webp'],
+    ['Aurevia　 /　 Dew Ritual', 'aurevia', '/demos/aurevia/web/film-cover.webp']
   ];
   let active = 0;
   gallery.querySelectorAll('[data-step]').forEach(button => {
@@ -61,58 +61,137 @@
     };
   });
 
-  for (const card of gallery.querySelectorAll('[data-view]')) {
-    const dialog = document.getElementById('work-' + card.dataset.view);
-    if (!dialog.showModal) continue;
-    const video = dialog.querySelector('video');
+  // Preserve each underlying viewer, including video time and scroll, until Back.
+  const layers = [];
+  const views = () => history.state?.projectViews || [];
+  const top = () => layers[layers.length - 1];
+  const back = () => history.back();
+  const pause = panel => panel?.querySelector('video')?.pause();
+  function bind(panel) {
+    panel.querySelector('button[autofocus]').onclick = back;
+    panel.oncancel = e => { e.preventDefault(); back(); };
+    panel.onclick = e => {
+      if (e.target !== panel) return;
+      const r = panel.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) back();
+    };
+  }
+  function push(view) {
+    history.pushState({...history.state,projectViews:[...views(),view]}, '');
+    syncViews(true);
+  }
+  function preview(link) {
+    const path = link.pathname;
+    const demo = [...demos].find(d => path.startsWith(d.pathname));
+    const title = demo ? demo.textContent.slice(2).trim() :
+      path.endsWith('.mp4') ? 'Product film' :
+      /\.(png|webp)$/.test(path) ? link.querySelector('img')?.alt || 'Image detail' :
+      'Arc One · M1';
+    push({url:link.href,title});
+  }
+  function connect(frame) {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    doc.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !doc.querySelector('dialog[open]')) {
+        e.preventDefault();
+        back();
+      }
+    });
+    doc.addEventListener('click', e => {
+      const link = e.target.closest('a[href]');
+      if (!link || link.hasAttribute('download')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (link.pathname === '/creative-services') {
+        history.go(-layers.filter(l => l.view.url).length);
+      } else if (link.pathname === doc.location.pathname) {
+        const target = doc.getElementById(link.hash.slice(1));
+        if (target) target.scrollIntoView();
+        else frame.contentWindow.scrollTo(0,0);
+        doc.querySelector('#links.open') && doc.querySelector('#menu')?.click();
+      } else if (link.origin === location.origin) {
+        if (layers[layers.length-2]?.view.url === link.href) back();
+        else preview(link);
+      }
+    },true);
+  }
+  function makePanel(view) {
+    const panel = document.createElement('dialog');
+    panel.className = 'work-view preview-layer';
+    panel.setAttribute('aria-label',view.title);
+    const bar = document.createElement('div');
+    const button = document.createElement('button');
+    button.autofocus = true;
+    button.textContent = '← Back to ' + (top()?.view.title.replace('Aurevia Dew Ritual','Aurevia').replace('Nordvale Arc One','Arc One') || 'Creative Services');
+    const label = document.createElement('strong');
+    label.textContent = view.title;
+    bar.append(button,label);
+    if (layers.length) {
+      const close = document.createElement('button');
+      close.textContent = '×';
+      close.setAttribute('aria-label','Close all previews');
+      close.onclick = () => history.go(-layers.length);
+      bar.append(close);
+    }
+    panel.append(bar);
+    const path = new URL(view.url).pathname;
+    const kind = path.endsWith('.mp4') ? 'video' : /\.(webp|png)$/.test(path) ? 'img' : 'iframe';
+    const media = document.createElement(kind);
+    if (kind === 'iframe') {
+      media.title = view.title;
+      media.setAttribute('sandbox','allow-scripts allow-same-origin');
+      media.onload = () => connect(media);
+    } else if (kind === 'img') media.alt = view.title;
+    else { media.controls = true; media.playsInline = true; }
+    media.src = view.url;
+    panel.append(media);
+    gallery.append(panel);
+    return panel;
+  }
+  function syncViews(play = false) {
+    const next = views();
+    while (layers.length > next.length) {
+      const {panel,view} = layers.pop();
+      pause(panel);
+      panel.close();
+      if (view.url) panel.remove();
+    }
+    for (const view of next.slice(layers.length)) {
+      pause(top()?.panel);
+      const panel = view.url ? makePanel(view) : document.getElementById('work-' + view.id);
+      layers.push({panel,view});
+      bind(panel);
+      panel.showModal();
+      const video = panel.querySelector('video');
+      if (video?.dataset.poster) video.poster = video.dataset.poster;
+      if (video && play) video.play().catch(() => video.focus());
+    }
+  }
+  window.addEventListener('popstate', () => syncViews());
+  window.addEventListener('pagehide', () => pause(top()?.panel));
+  gallery.querySelectorAll('[data-view]').forEach(card => {
     card.setAttribute('aria-haspopup','dialog');
     card.onclick = e => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       e.preventDefault();
-      if (dialog.id === 'work-candle') {
-        history.pushState({...history.state, velmara: {scent: selected}}, '');
-      }
-      dialog.showModal();
-      if (video) {
-        video.poster = video.dataset.poster;
-        video.play().catch(() => video.focus());
-      }
+      const id = card.dataset.view;
+      if (id === 'candle') {
+        history.pushState({...history.state,velmara:{scent:selected}}, '');
+        candle.showModal();
+      } else push({id,title:document.getElementById('title-' + id).textContent});
     };
-    if (dialog.dataset.bound) continue;
-    dialog.dataset.bound = 'true';
-    dialog.querySelector('button').onclick = () => dialog.close();
-    dialog.onclick = e => {
-      const link = e.target.closest('a');
-      if (link) {
-        if (link.hash === '#services' && link.pathname === location.pathname) dialog.close();
-        else if (video) {
-          video.pause();
-          history.replaceState({...history.state,film:{id:dialog.id,time:video.currentTime}}, '');
-        }
-        return;
-      }
-      if (e.target !== dialog) return;
-      const r = dialog.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-    };
-    dialog.onclose = () => {
-      video?.pause();
-      if (history.state?.film?.id === dialog.id) history.replaceState({...history.state,film:null}, '');
-    };
-    window.addEventListener('pagehide', () => video?.pause());
-  }
-  // Restore the paused film even if the browser discarded the previous page.
-  window.addEventListener('pageshow', () => {
-    const film = history.state?.film;
-    if (!film) return;
-    const dialog = document.getElementById(film.id);
-    const video = dialog?.querySelector('video');
-    if (!video || dialog.open) return;
-    dialog.showModal();
-    video.poster = video.dataset.poster;
-    video.preload = 'auto';
-    video.currentTime = film.time;
   });
+  gallery.querySelectorAll('a[href^="/demos/"]:not([data-demo],[data-view]),a[href*="/materials.html"]').forEach(link => {
+    link.setAttribute('aria-haspopup','dialog');
+    link.onclick = e => { e.preventDefault(); preview(link); };
+  });
+  gallery.querySelector('#work-reel a[href="#services"]').onclick = e => {
+    e.preventDefault();
+    window.addEventListener('popstate', () => requestAnimationFrame(() =>
+      document.getElementById('services').scrollIntoView()), {once:true});
+    back();
+  };
+  syncViews();
   const choices = gallery.querySelectorAll('.scent-picker button');
   let selected = 0;
   function pick(i) {
@@ -144,7 +223,7 @@
     if (!candle.open) candle.showModal();
     const link = links[view.detail];
     if (!link) return;
-    const label = link.textContent + (view.detail === 2 ? '' : ' Â· ' + choices[selected].textContent);
+    const label = link.textContent + (view.detail === 2 ? '' : ' · ' + choices[selected].textContent);
     art.querySelector('h3').textContent = label;
     const image = art.querySelector('img');
     image.alt = 'Velmara ' + label;
@@ -161,15 +240,7 @@
     };
   });
   // Button, Escape, backdrop and browser Back all unwind the same stack.
-  for (const panel of [art,candle]) {
-    panel.querySelector('button[autofocus]').onclick = () => history.back();
-    panel.oncancel = e => { e.preventDefault(); history.back(); };
-    panel.onclick = e => {
-      if (e.target !== panel) return;
-      const r = panel.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) history.back();
-    };
-  }
+  [art,candle].forEach(bind);
   window.addEventListener('popstate', restore);
   restore();
 })();
