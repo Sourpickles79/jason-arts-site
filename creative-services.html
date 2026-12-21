@@ -12,18 +12,18 @@
   <meta property="og:description" content="Websites, AI video, graphics, and 3D visuals built for businesses that want to look sharper and stand out.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jasonarts.com/creative-services">
-  <meta property="og:image" content="https://jasonarts.com/assets/images/creative-services-hero.webp">
+  <meta property="og:image" content="https://jasonarts.com/assets/products/A12.webp">
   <meta property="og:site_name" content="Jason Arts">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Creative Services | Jason Arts">
   <meta name="twitter:description" content="Custom websites, AI video, graphics, image creation, and 3D visualization for businesses and brands.">
-  <meta name="twitter:image" content="https://jasonarts.com/assets/images/creative-services-hero.webp">
+  <meta name="twitter:image" content="https://jasonarts.com/assets/products/A12.webp">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/images/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/assets/css/creative-services.css">
-  <link rel="preload" as="image" href="/assets/images/creative-services-hero.webp">
+  <link rel="stylesheet" href="/assets/css/creative-services.css?v=studio1">
+  <link rel="preload" as="image" href="/assets/products/A12.webp">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,7 +55,8 @@
       <img src="assets/images/jason-arts-logo.jpg" alt="" aria-hidden="true">
       <small>Jason Arts</small>
     </a>
-    <nav class="nav" aria-label="Primary navigation">
+    <button class="nav-toggle" hidden aria-expanded="false" aria-controls="services-nav">Menu</button>
+    <nav id="services-nav" class="nav" aria-label="Primary navigation">
       <a href="/">Home</a>
       <a href="/portfolio">Portfolio</a>
       <a href="/ai">AI</a>
@@ -70,74 +71,102 @@
   </header>
 
   <main id="top" tabindex="-1">
-    <section class="services-hero" aria-labelledby="servicesTitle">
-      <img class="services-hero__image" src="/assets/images/creative-services-hero.webp" alt="" fetchpriority="high">
-      <div class="services-hero__content">
-        <p class="eyebrow">Creative services · Jason Arts</p>
-        <h1 id="servicesTitle">Big ideas deserve a <em>beautiful execution.</em></h1>
-        <p class="intro">From a first impression to a finished world, I create 3D visuals, AI-powered video, websites and graphics that bring your ideas to life.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#website-concepts">Explore the work <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="/#contact">Start a project</a>
+    <section class="spotlight" aria-label="Featured projects">
+      <img id="hero-shot" src="/assets/products/A12.webp" alt="" fetchpriority="high">
+      <div class="opening">
+        <div class="tag">Jason Arts　 /　 Creative Services</div>
+        <h1>Product stories<br><i>in motion.</i></h1>
+        <p>I create 3D imagery, films and websites that show how your product looks, feels and works.</p>
+        <a class="play" href="/assets/products/showreel.mp4" data-view="reel"><b class="circle" aria-hidden="true">▶</b> Watch the reel <span>00:45</span></a>
+      </div>
+      <div class="foot row">
+        <div class="row"><span id="position">01</span><div class="track"></div>04
+          <button aria-label="Previous project" data-step="-1">←</button>
+          <button aria-label="Next project" data-step="1">→</button>
         </div>
-      </div>
-      <span class="services-hero__note" aria-hidden="true">IMAGINE <span> / </span> CREATE <span> / </span> CONNECT</span>
-    </section>
-
-    <section class="section services-intro" id="services" aria-labelledby="services-heading">
-      <div class="services-intro__heading"><p class="eyebrow">What I can build</p><h2 id="services-heading">A creative partner for the <em>whole picture.</em></h2></div>
-      <p class="services-intro__text">A compelling idea can take many forms. Whether you need a polished visual, a film, or a place to introduce your business, we can find the right way to tell your story.</p>
-      <div class="service-grid">
-        <article class="service-card service-card--visual"><img src="/assets/images/chapel-collection.webp" alt="Furniture visualization in a finished interior" loading="lazy"><div class="service-card__body"><span class="service-card__number">01 / VISUALIZATION</span><h3>3D & visualization</h3><p>Architectural rendering, furniture and product visualization, modeling and animation built on commercial production experience.</p><a href="/portfolio">Explore the 3D portfolio <span aria-hidden="true">↗</span></a></div></article>
-        <article class="service-card service-card--visual"><img src="/assets/images/ai-still-02.webp" alt="The Traveler and his horse in a cinematic fantasy scene" loading="lazy"><div class="service-card__body"><span class="service-card__number">02 / MOTION</span><h3>AI video & motion</h3><p>Original short films, music visuals, product stories and animated concepts developed with AI tools and a storyteller’s eye.</p><a href="/ai">See AI films & artwork <span aria-hidden="true">↗</span></a></div></article>
-        <article class="service-card service-card--visual"><img src="/demos/bookstore/assets/hero-bookstore.webp" alt="Warm bookstore imagery from a website design concept" loading="lazy"><div class="service-card__body"><span class="service-card__number">03 / DIGITAL</span><h3>Website design</h3><p>Responsive websites with a distinct personality, clear information and an inviting path for customers to reach out.</p><a href="#website-concepts">Explore website concepts <span aria-hidden="true">↓</span></a></div></article>
-        <article class="service-card service-card--visual"><img src="/assets/images/ai-concept-03.webp" alt="Atmospheric creative environment concept artwork" loading="lazy"><div class="service-card__body"><span class="service-card__number">04 / VISUAL DESIGN</span><h3>Images & graphics</h3><p>Campaign art, promotional graphics, branded visuals and presentation imagery created around your idea.</p><a href="/#contact">Discuss a project <span aria-hidden="true">↗</span></a></div></article>
+        <a id="featured" aria-live="polite" href="#velmara">Velmara　 /　 Brass Ember</a>
       </div>
     </section>
-
-    <section class="section services-websites" id="website-concepts" aria-labelledby="websites-heading">
-      <div class="services-websites__heading"><div><p class="eyebrow">Website concept gallery</p><h2 id="websites-heading">A first impression they’ll <em>remember.</em></h2></div><p>Explore four fictional small-business concepts, each with its own personality and an interactive second page. Select any design to look around.</p></div>
-      <div class="concept-grid">
-        <a class="concept-card concept-card--visual" href="/demos/pizzeria/" aria-label="Explore Ember and Flour pizzeria website concept"><div class="concept-card__image"><img src="/demos/pizzeria/assets/hero-pizza.webp" alt="" loading="lazy"><span class="concept-card__index">01 / 04</span><span class="concept-card__open" aria-hidden="true">↗</span></div><div class="concept-card__body"><span class="concept-card__type">RESTAURANT · WEBSITE CONCEPT</span><h3>Ember &amp; Flour</h3><p>A warm, energetic home for a neighborhood pizzeria.</p><span class="concept-card__action">Explore the concept <span aria-hidden="true">→</span></span></div></a>
-        <a class="concept-card concept-card--visual" href="/demos/bookstore/" aria-label="Explore The Lantern Shelf bookstore website concept"><div class="concept-card__image"><img src="/demos/bookstore/assets/hero-bookstore.webp" alt="" loading="lazy"><span class="concept-card__index">02 / 04</span><span class="concept-card__open" aria-hidden="true">↗</span></div><div class="concept-card__body"><span class="concept-card__type">BOOKSTORE · WEBSITE CONCEPT</span><h3>The Lantern Shelf</h3><p>A cozy, editorial space for readers and their next favorite book.</p><span class="concept-card__action">Explore the concept <span aria-hidden="true">→</span></span></div></a>
-        <a class="concept-card concept-card--visual" href="/demos/law-office/" aria-label="Explore Hartwell and Reed law office website concept"><div class="concept-card__image"><img src="/demos/law-office/assets/hero-law-office.webp" alt="" loading="lazy"><span class="concept-card__index">03 / 04</span><span class="concept-card__open" aria-hidden="true">↗</span></div><div class="concept-card__body"><span class="concept-card__type">LAW OFFICE · WEBSITE CONCEPT</span><h3>Hartwell &amp; Reed</h3><p>A calm, considered presence built around clarity and trust.</p><span class="concept-card__action">Explore the concept <span aria-hidden="true">→</span></span></div></a>
-        <a class="concept-card concept-card--visual" href="/demos/home-renovation/" aria-label="Explore Northline Renovation website concept"><div class="concept-card__image"><img src="/demos/home-renovation/assets/hero-renovation.webp" alt="" loading="lazy"><span class="concept-card__index">04 / 04</span><span class="concept-card__open" aria-hidden="true">↗</span></div><div class="concept-card__body"><span class="concept-card__type">HOME RENOVATION · WEBSITE CONCEPT</span><h3>Northline Renovation</h3><p>A project-led site that puts craftsmanship front and center.</p><span class="concept-card__action">Explore the concept <span aria-hidden="true">→</span></span></div></a>
+    <section class="paper" id="services">
+      <div class="row lead">
+        <div><div class="tag">Selected product concepts</div><h2>From form to <i>feeling.</i></h2></div>
+        <p>Explore the materials, see the moving parts and watch each product come to life.</p>
+      </div>
+      <article class="feature" id="nordvale">
+        <a class="photo" data-view="arc" href="/assets/products/arc-one.mp4" aria-label="Play Nordvale Arc One"><img src="/assets/products/B02-4.webp" alt="Graphite headphones resting on a walnut desk" loading="lazy"><b class="circle">▶</b></a>
+        <div><small>01　 /　 Product film</small><h3>Nordvale Arc One</h3><p>Stitched leather, a copper dial and the moment the world goes quiet.</p>
+          <a class="more" href="/assets/products/arc-one.mp4" data-view="arc">Watch the 30-second film　↗</a></div>
+      </article>
+      <div class="duo">
+        <a id="velmara" href="/assets/products/A09.webp" data-view="candle">
+          <div class="photo"><img src="/assets/products/A09.webp" alt="Three Velmara candles in warm afternoon light" loading="lazy"><b class="circle">↗</b></div>
+          <div class="row"><h3>Velmara</h3><span>02　 /　 Campaign</span></div><p>Three scents, each with a room of its own.</p>
+        </a>
+        <a id="axilume" href="/assets/products/m1.mp4" data-view="lamp">
+          <div class="photo"><img src="/assets/products/optics.webp" alt="M1 lamp with its optical components separated" loading="lazy"><b class="circle">▶</b></div>
+          <div class="row"><h3>Axilume M1</h3><span>03　 /　 Animation</span></div><p>Take the optics apart, then see the light at work.</p>
+        </a>
+      </div>
+      <article class="feature reverse" id="aurevia">
+        <div><small>04　 /　 Film &amp; web design</small><h3>Aurevia Dew Ritual</h3><p>Follow a single drop from the glass pipette to skin, then turn the bottle in your hands.</p>
+          <a class="more" href="/demos/aurevia/">Explore the experience　↗</a></div>
+        <a class="photo" data-view="dew" href="/demos/aurevia/web/D08.mp4" aria-label="Play the Aurevia film"><img src="/demos/aurevia/web/film-cover.webp" alt="Serum forming at the tip of a glass pipette" loading="lazy"><b class="circle">▶</b></a>
+      </article>
+    </section>
+    <section class="sites" id="website-concepts">
+      <div class="row lead">
+        <div><div class="tag">Website concepts</div><h2>Step <i>inside.</i></h2></div>
+        <p>Choose a business to preview its website on desktop and mobile, or open the full demo.</p>
+      </div>
+      <div class="studio">
+        <div class="menu" role="group" aria-label="Preview a website">
+          <a href="/demos/aurevia/" data-demo="aurevia" aria-pressed="true"><small>01</small>Aurevia</a>
+          <a href="/demos/pizzeria/" data-demo="pizzeria" aria-pressed="false"><small>02</small>Ember &amp; Flour</a>
+          <a href="/demos/bookstore/" data-demo="bookstore" aria-pressed="false"><small>03</small>The Lantern Shelf</a>
+          <a href="/demos/law-office/" data-demo="law-office" aria-pressed="false"><small>04</small>Hartwell &amp; Reed</a>
+          <a href="/demos/home-renovation/" data-demo="home-renovation" aria-pressed="false"><small>05</small>Northline Renovation</a>
+        </div>
+        <a class="screen" href="/demos/aurevia/">
+          <img class="desktop" src="/assets/products/aurevia1360.webp" alt="Aurevia desktop and mobile preview" width="1360" height="860" loading="lazy">
+          <img class="phone" src="/assets/products/aurevia390.webp" alt="" width="390" height="844" loading="lazy">
+        </a>
+        <a class="more demo-link" href="/demos/aurevia/">Open the live demo　↗</a>
       </div>
     </section>
-
-    <section class="section" aria-labelledby="processTitle">
-      <div class="section-heading">
-        <p class="eyebrow">A Clear Process</p>
-        <h2 id="processTitle">From rough idea to finished work.</h2>
-      </div>
-      <div class="process-grid">
-        <article class="process-card">
-          <span class="category">01 · Define</span>
-          <h3>Start with the goal.</h3>
-          <p>We identify what you need, who it is for, what success looks like, and the most useful scope.</p>
-        </article>
-        <article class="process-card">
-          <span class="category">02 · Create</span>
-          <h3>Build the right direction.</h3>
-          <p>I develop the visuals, page, or campaign with focused checkpoints that keep the work aligned.</p>
-        </article>
-        <article class="process-card">
-          <span class="category">03 · Deliver</span>
-          <h3>Finish it for real use.</h3>
-          <p>You receive polished, practical creative work prepared for the place it actually needs to perform.</p>
-        </article>
-      </div>
+    <section class="end" id="start-project">
+      <h2>What are you <i>making?</i></h2>
+      <a class="cta" href="/#contact">Start a project　↗</a>
     </section>
-
-    <section class="section services-closing" id="start-project">
-      <p class="eyebrow">Have Something in Mind?</p>
-      <h2>Tell me what you are trying to make.</h2>
-      <p>You do not need a perfect brief. A goal, a rough idea, or a problem worth solving is enough to begin the conversation.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="/#contact">Start a Project</a>
-        <a class="button secondary" href="/portfolio">View Existing Work</a>
-      </div>
-    </section>
+    <dialog class="work-view" id="work-reel" aria-labelledby="title-reel">
+      <div><h3 id="title-reel">Jason Arts · Showreel</h3><button aria-label="Close reel" autofocus>×</button></div>
+      <video aria-label="Product visualization and website showreel with instrumental music" controls playsinline preload="none" data-poster="/assets/products/A12.webp" src="/assets/products/showreel.mp4"></video>
+      <div><a href="#services">Explore the work ↓</a><a href="/#contact">Start a project →</a></div>
+    </dialog>
+      <dialog class="work-view" id="work-arc" aria-labelledby="title-arc">
+        <div><h3 id="title-arc">Nordvale Arc One</h3><button aria-label="Close project" autofocus>×</button></div>
+        <video aria-label="Nordvale Arc One concept film" controls playsinline preload="none" data-poster="/assets/products/arc.webp" src="/assets/products/arc-one.mp4"></video>
+        <div><a href="/assets/products/materials.html#arc">Rotate the headphones →</a><a href="/#contact">Start a project →</a></div>
+        <small>Fictional concept by Jason Arts · Specifications are illustrative</small>
+      </dialog>
+      <dialog class="work-view" id="work-candle" aria-labelledby="title-candle">
+        <div><h3 id="title-candle">Velmara</h3><button aria-label="Close project" autofocus>×</button></div>
+        <img class="scent-photo" alt="Brass Ember in a living room" src="/assets/products/A13-0.webp" loading="lazy">
+          <div class="scent-picker" role="group" aria-label="Choose a scent"><button aria-pressed="true">Brass Ember</button><button aria-pressed="false">Salt Leaf</button><button aria-pressed="false">Fig Velvet</button></div>
+        <div><a data-pack href="/assets/products/A05.webp">Packaging ↗</a><a data-print href="/assets/products/Print0.webp">Campaign ↗</a><a href="/assets/products/A12.webp">Flame detail ↗</a><a href="/#contact">Start a project →</a></div>
+        <small>Fictional concept by Jason Arts</small>
+      </dialog>
+      <dialog class="work-view" id="work-lamp" aria-labelledby="title-lamp">
+        <div><h3 id="title-lamp">Axilume M1</h3><button aria-label="Close project" autofocus>×</button></div>
+        <video aria-label="Axilume M1 concept film" controls playsinline preload="none" data-poster="/assets/products/night.webp" src="/assets/products/m1.mp4"></video>
+        <div><a href="/assets/products/materials.html#lamp">Take the lamp apart →</a><a href="/#contact">Start a project →</a></div>
+        <small>Fictional concept by Jason Arts</small>
+      </dialog>
+      <dialog class="work-view" id="work-dew" aria-labelledby="title-dew">
+        <div><h3 id="title-dew">Aurevia Dew Ritual</h3><button aria-label="Close project" autofocus>×</button></div>
+        <video aria-label="Aurevia Dew Ritual concept film" controls playsinline preload="none" data-poster="/demos/aurevia/web/film-cover.webp" src="/demos/aurevia/web/D08.mp4"></video>
+        <div><a href="/demos/aurevia/">Open the website →</a><a href="/demos/aurevia/#ingredients">Explore ingredients →</a><a href="/#contact">Start a project →</a></div>
+        <small>Fictional concept by Jason Arts</small>
+      </dialog>
   </main>
 
   <footer class="footer">
@@ -147,5 +176,6 @@
 
   <script src="assets/js/header.js"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="/assets/js/service-work.js"></script>
 </body>
 </html>

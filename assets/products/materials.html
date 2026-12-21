@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material studies · JasonArts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5vw 60px;background:#111416;color:#f1eee7;max-width:1660px;font:16px/1.58 Arial,sans-serif}
+header,nav,.desc,.toolbar,.ends,.thumbs{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding:1.6em 0;border-bottom:1px solid #404446}
+a{color:inherit;text-underline-offset:5px}
+nav a,header a{text-decoration:none}
+header a:first-child{font-size:1.2em}
+h1,h2{font:normal clamp(45px,6.3vw,104px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:.22em 0}
+h2{font-size:clamp(36px,4.4vw,75px)}
+p{color:#bec5c9;margin:.6em 0;max-width:51ch}
+small,.ends,.tag{font:13px/1.5 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#ebc18b}
+.intro,section{padding:clamp(33px,4vw,70px) 0}
+section{border-top:1px solid #404446}
+.toolbar{margin:22px 0 14px}
+button{background:#24292c;border:1px solid #51565a;border-radius:24px;padding:11px 18px;color:inherit;cursor:pointer;font:inherit}
+button[aria-pressed=true]{background:#f0ce9f;color:#201c16;border-color:#f0ce9f}
+button:hover,a:hover{color:#da9e5c}button[aria-pressed=true]:hover{color:#39240d}
+:focus-visible{outline:3px solid #7bbef0;outline-offset:4px}
+img{display:block;width:100%}
+.stage{position:relative;overflow:hidden;aspect-ratio:16/9;background:#090c0f;--pos:36%}
+.stage img{height:100%;position:absolute;inset:0;object-fit:contain}
+
+.stage{touch-action:pan-y;cursor:ew-resize;user-select:none}
+.stage img{pointer-events:none}
+input{width:100%;margin:12px 0 0;accent-color:#ebc18b;cursor:ew-resize}
+.toolbar output{font:14px Consolas,monospace;color:#ebc18b}
+dialog{background:#111416;color:white;border:1px solid #424649;padding:12px;width:min(96vw,1600px);max-height:96dvh}
+dialog::backdrop{background:#000d}
+dialog img{height:76dvh;object-fit:contain}
+dialog .toolbar{margin:0 0 10px}
+.ends{margin-top:15px}
+.track{height:3px;background:#394146;position:relative;margin:12px 0}
+.track div{background:#edbf87;height:100%}
+.thumbs{flex-wrap:nowrap;align-items:start;margin-top:35px}
+.thumbs a{flex:1;text-decoration:none;font-size:14px}
+.thumbs img{margin-bottom:10px}
+.thumbs a:hover img{outline:1px solid #edbf87}
+@media(max-width:650px){.thumbs{display:grid;grid-template-columns:1fr 1fr}.desc{gap:4px}button{font-size:13px;padding:10px 13px}.tag{font-size:9px;top:6px}.ends{font-size:10px}.split .stroke:after{width:30px;line-height:30px}.toolbar nav{gap:6px}.toolbar small{font-size:11px}}
+</style>
+<header><a href="/creative-services#services">← Creative services</a><nav><a href="#arc">Arc One</a><a href="#lamp">M1</a><a href="/demos/aurevia/">Aurevia ↗</a></nav></header>
+<main><div class="intro"><small>Concept projects</small><h1>Material studies.</h1>
+<p>Drag across either product or use the arrow keys on its slider. Open a still below to inspect the finish up close.</p></div>
+<section id="arc" data-id="B">
+<div class="desc"><div><small>01 &nbsp; / &nbsp; Nordvale</small><h2>Arc One</h2></div><p>Follow the stitched leather into the powder-coated hinge. Individual ridges around the copper dial catch the light as the camera moves.</p></div>
+<div class="toolbar"><nav><button>Play orbit</button><output></output></nav><a href="arc-one.mp4">Play 30s film ↗</a></div>
+<div class="stage"><img src="turn/B18.webp" alt="Orbit view"></div><input aria-label="Orbit" type="range" min="0" max="36" value="18"><div class="ends"><span>Front angle</span><span>Side angle</span></div>
+<div class="thumbs"><a href="B06-leather.webp"><img src="B06-leather.webp" alt="Gathered leather and stitching">Gathered leather and stitching ↗</a><a href="B06-wheel.webp"><img src="B06-wheel.webp" alt="Copper dial and drilled grille">Copper dial and drilled grille ↗</a></div>
+<div class="thumbs"><a href="B02-6.webp"><img src="B02-6.webp" alt="Perforated screen and dial">Control detail ↗</a><a href="B02-3.webp"><img src="B02-3.webp" alt="Side view">Studio view ↗</a><a href="B02-4.webp"><img src="B02-4.webp" alt="Headphones and notebook">Desk setting ↗</a></div>
+</section>
+<section id="lamp" data-id="C">
+<div class="desc"><div><small>02 &nbsp; / &nbsp; Axilume</small><h2>M1 task light</h2></div><p>Drag left to seat the optics inside the barrel, or right to separate the six groups. Look inside the barrel as the reflector and finned light module slide free.</p></div>
+<div class="toolbar"><nav><button>Play assembly</button><output></output></nav><a href="m1.mp4">Play 30s film ↗</a></div>
+<div class="stage"><img src="turn/C36.webp" alt="Assembly view"></div><input aria-label="Assembly" type="range" min="0" max="36" value="36"><div class="ends"><span>Assembled</span><span>Exploded</span></div>
+<div class="thumbs"><a href="C04-pivot.webp"><img src="C04-pivot.webp" alt="Powder coat and pivot">Powder coat and pivot ↗</a><a href="C04-module.webp"><img src="C04-module.webp" alt="Finned module and reflector">Finned module and reflector ↗</a></div>
+<div class="thumbs"><a href="C03-labeled.webp"><img src="C03-labeled.webp" alt="Annotated exploded diagram">Part names ↗</a><a href="C04-optics.webp"><img src="C04-optics.webp" alt="Finned optic and barrel">Optical module ↗</a><a href="C02-end.webp"><img src="C02-end.webp" alt="Warm glow on desk">Tilt and light ↗</a></div>
+</section>
+<a href="/creative-services#services">← Back to the collection</a></main>
+<dialog aria-label="Photograph detail"><div class="toolbar"><a target="_blank" rel="noopener">Open full size ↗</a><button>Close ×</button></div><img alt=""></dialog>
+<script>
+const modal=document.querySelector('dialog')
+modal.querySelector('button').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+for(const a of document.querySelectorAll('.thumbs a'))a.onclick=e=>{
+ if(e.ctrlKey||e.metaKey)return
+ e.preventDefault()
+ const img=modal.querySelector('img')
+ img.src=modal.querySelector('a').href=a.href
+ img.alt=a.querySelector('img').alt
+ modal.showModal()
+}
+for(const section of document.querySelectorAll('[data-id]')){
+ const id=section.dataset.id, stage=section.querySelector('.stage'), img=stage.querySelector('img')
+ const range=section.querySelector('input'), play=section.querySelector('button'), label=play.textContent
+ const frames=[], url=n=>'turn/'+id+n+'.webp'
+ let timer
+ function prime(){
+  if(frames.length)return
+  for(let n=0;n<37;n++){let f=new Image();f.src=url(n);frames.push(f)}
+ }
+ function update(){
+  const n=+range.value
+  img.src=url(n)
+  section.querySelector('output').textContent=id==='B'?Math.round(24+31*n*71/2592)+'°':Math.round(100*n/36)+'% open'
+  range.setAttribute('aria-valuetext',section.querySelector('output').textContent)
+ }
+ function stop(){clearInterval(timer);timer=null;play.textContent=label}
+ play.onclick=()=>{
+  if(timer)return stop()
+  prime()
+  const d=+range.value===36?-1:1
+  play.textContent='Pause'
+  timer=setInterval(()=>{range.value=+range.value+d;update();if(+range.value===36||+range.value===0)stop()},85)
+ }
+ function drag(e){
+  const r=stage.getBoundingClientRect()
+  range.value=Math.round(36*(e.clientX-r.left)/r.width)
+  update()
+ }
+ stage.onpointerdown=e=>{stop();prime();stage.setPointerCapture(e.pointerId);drag(e)}
+ stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))drag(e)}
+ stage.onpointerenter=range.onfocus=prime
+ range.oninput=()=>{stop();update()}
+ update()
+}
+</script></html>

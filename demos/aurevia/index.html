@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf5eb">
+<title>Aurevia · Dew Ritual — Serum No. 01</title>
+<link rel="stylesheet" href="ritual.css">
+<script defer src="ritual.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="sun" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="32" cy="32" r="9"/><g id="rays"><path d="M32 1v18m0 26v18M1 32h18m26 0h18"/><path transform="rotate(15 32 32)" d="M32 8v11m0 26v11M8 32h11m26 0h11"/></g><use href="#rays" transform="rotate(30 32 32)"/><use href="#rays" transform="rotate(60 32 32)"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 30 18"><path d="M1 9h27m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="play" viewBox="0 0 20 20"><path d="M6 3 17 10 6 17Z" fill="currentColor"/></symbol>
+</defs></svg>
+<a class="skip" href="#serum">Skip to product</a>
+<header id="home">
+<a class="brand" href="#home"><svg aria-hidden="true"><use href="#sun"/></svg>AUREVIA</a>
+<nav aria-label="Main" id="links"><a href="#serum">Serum</a><a href="#design">Bottle</a><a href="#ingredients">Ingredients</a><a href="#story">Our story</a></nav>
+<button class="filmLink" data-film><span class="circle"><svg><use href="#play"/></svg></span> Watch film</button>
+<button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+</header>
+<main>
+<section class="hero" id="serum" aria-label="Dew Ritual">
+<div class="intro">
+<div class="kicker"><i></i> Signature serum &nbsp; N° 01</div>
+<h1>Dew<br><em>Ritual</em></h1>
+<p>A little morning light, bottled. <br>Start with a single drop.</p>
+<div class="actions"><a class="cta" href="#design">Explore the bottle <svg><use href="#arrow"/></svg></a>
+<button class="plain" data-guide>Product details</button></div>
+</div>
+<div class="stage" aria-label="Product gallery" aria-roledescription="carousel" role="region">
+<picture><source id="small" media="(max-width:700px)" srcset="web/mobile0.webp"><img id="campaign" src="web/scene0.webp" width="1728" height="1728" alt="Dew Ritual in warm light on a round stone plinth" fetchpriority="high"></picture>
+<button class="expand circle" aria-label="Enlarge product image"><svg viewBox="0 0 22 22"><path d="M3 9V3h6m4 0h6v6m0 4v6h-6m-4 0H3v-6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+<div class="galleryCtrl"><button class="circle prev" aria-label="Previous image"><svg><use href="#arrow"/></svg></button><span id="sceneTitle" aria-live="polite">01 &nbsp; / &nbsp; 03</span><button class="circle next" aria-label="Next image"><svg><use href="#arrow"/></svg></button></div>
+</div>
+</section>
+<div class="signature"><span>30 mL</span><b>✧</b><span>Amber glass</span><b>✧</b><span>Precision dropper</span><b>✧</b><span>Ivory carton</span></div>
+<section class="design" id="design">
+<div class="studio" id="studio">
+<img src="web/spin/0.webp" alt="Front of the amber glass bottle" draggable="false" id="spin" width="900" height="1000">
+<div class="badge">360° &nbsp; / &nbsp; <span id="angle">0°</span></div>
+<div id="rotate">
+<div class="spinBar"><button class="circle" aria-label="Turn left" id="left">↶</button><input type="range" min="0" max="47" step="1" value="0" aria-label="Bottle angle"><button class="circle" aria-label="Turn right" id="right">↷</button></div>
+<span>Drag to turn</span><button id="reset" class="plain">Reset view</button></div>
+</div>
+<div class="copy">
+<div class="kicker"><i></i> The details</div>
+<h2>In the <em>round.</em></h2>
+<p>Turn the bottle in the light. Follow the gold line around the label to find the sun on the reverse.</p>
+<div class="parts">
+<details open><summary>01 &nbsp; Amber glass</summary><p>Rounded shoulders lead into a weighty clear base. The glass shifts from honey to pale apricot as you turn it.</p></details>
+<details><summary>02 &nbsp; Dropper</summary><p>A soft white bulb sits above a polished gold-tone collar. Inside, a slender glass pipette reaches almost to the base.</p><button class="plain" data-film>Watch the serum drop ↗</button></details>
+<details><summary>03 &nbsp; Packaging</summary><p>The fine gold band on the ivory carton echoes the collar. The same lettering carries through to the paper label.</p><button class="plain" data-guide>Open product guide ↗</button></details>
+</div>
+</div></section>
+<section class="cinema" aria-label="Campaign film">
+<button data-film><img src="web/film-cover.webp" loading="lazy" alt="Close-up of the pipette above the neck of the bottle">
+<span class="filmText"><span class="kicker">The film &nbsp; / &nbsp; 00:15</span><span class="movieName">A moment <em>in amber.</em></span><span class="playbutton circle"><svg><use href="#play"/></svg></span></span></button></section>
+<section id="ingredients" aria-label="Ingredient concept">
+<div class="plates">
+<img src="web/bot0.webp" alt="Damask rose petals" width="1080" height="1080">
+<img hidden src="web/bot1.webp" alt="Orange blossom" width="1080" height="1080">
+<img hidden src="web/bot2.webp" alt="Jojoba seeds" width="1080" height="1080">
+</div>
+<div class="herb"><div class="kicker"><i></i>Ingredient concept</div>
+<h2>Three <em>botanicals.</em></h2>
+<div class="choices" role="group" aria-label="Choose a botanical"><button aria-pressed="true"><span>01</span>Damask rose</button><button aria-pressed="false"><span>02</span>Orange blossom</button><button aria-pressed="false"><span>03</span>Jojoba</button></div>
+<div aria-live="polite" class="notes">
+<p><em>Rosa damascena</em>A dew-covered rose opens the ritual with a soft floral scent and a hint of honey.</p>
+<p hidden><em>Citrus aurantium</em>Small white flowers bring a bright citrus note, with a little of the bitterness of fresh peel.</p>
+<p hidden><em>Simmondsia chinensis</em>Inside the chestnut shell is a pale gold oil. It inspired the silky way we imagined the serum gliding across skin.</p>
+</div></div></section>
+<section id="story">
+<div><svg class="stamp" aria-hidden="true"><use href="#sun"/></svg><div class="kicker">The Aurevia story</div>
+<h2>Before the day<br><em>begins.</em></h2>
+<p>Our first idea for Aurevia was a patch of sunlight on a vanity. We borrowed its colors for Dew Ritual, from the pale cream of the paper to the deep amber at the foot of the bottle.</p>
+<button class="plain" data-guide>Explore Dew Ritual &nbsp; ↗</button></div>
+<img src="web/D04.webp" alt="Dew Ritual beside a round mirror on a stone vanity" loading="lazy">
+</section>
+</main>
+<footer><div><a href="#home" class="brand"><svg><use href="#sun"/></svg>AUREVIA</a><a href="#home">Back to top ↑</a></div>
+<div>Fictional product concept by JasonArts. Demonstration only — not for sale.<a target="_top" href="/creative-services#website-concepts">Jason Arts services ↗</a></div></footer>
+<dialog id="guide" aria-labelledby="guideTitle"><button class="close circle" aria-label="Close product guide">×</button>
+<img src="web/mobile1.webp" alt="Bottle with its matching carton">
+<div class="guideBody"><div class="kicker">Product guide &nbsp; / &nbsp; N° 01</div><h2 id="guideTitle">Dew <em>Ritual</em></h2>
+<dl><dt>Format</dt><dd>Serum concept · 30 mL</dd><dt>Bottle</dt><dd>Amber glass · 104 × 36 mm</dd><dt>Closure</dt><dd>Glass pipette &amp; gold-tone collar</dd><dt>Box</dt><dd>Ivory paper · gold trim</dd></dl>
+<button class="cta" id="openCard">View product card ↗</button><p class="note">Fictional product by JasonArts · Not for sale</p></div></dialog>
+<dialog id="film" aria-label="A moment in amber, product film with sound">
+<button class="close circle" aria-label="Close film">×</button>
+<video controls playsinline preload="none" src="web/D08.mp4" poster="web/film-cover.webp" aria-label="The bottle turns and its pipette lifts out, releases a drop of serum, then returns. A woman applies serum to her cheek. Music and glass sounds."></video></dialog>
+<dialog id="lightbox" aria-label="Enlarged campaign image"><button class="close circle" aria-label="Close enlarged image">×</button><img alt=""><button class="circle prev" aria-label="Previous image"><svg><use href="#arrow"/></svg></button><button class="circle next" aria-label="Next image"><svg><use href="#arrow"/></svg></button></dialog>
+<dialog id="card" aria-label="Dew Ritual product card"><button class="close circle" aria-label="Close card">×</button><img src="web/product-card.png" loading="lazy" alt="Aurevia Dew Ritual, 30 mL amber bottle with gold-tone collar and pipette"><a class="plain" href="web/product-card.png" target="_blank" rel="noopener">Open full image ↗</a></dialog>
+</body></html>
