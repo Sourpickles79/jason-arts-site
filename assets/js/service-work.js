@@ -141,7 +141,20 @@
     if (kind === 'iframe') {
       media.title = view.title;
       media.setAttribute('sandbox','allow-scripts allow-same-origin');
-      media.onload = () => connect(media);
+      // Bind before first interaction, even when images take seconds to load.
+      media.inert = true;
+      const ready = () => {
+        if (!media.isConnected || !media.inert) return;
+        const doc = media.contentDocument;
+        if (doc && doc.URL !== 'about:blank') {
+          connect(media);
+          media.inert = false;
+        } else if (doc) {
+          requestAnimationFrame(ready);
+        }
+      };
+      media.onload = ready;
+      requestAnimationFrame(ready);
     } else if (kind === 'img') media.alt = view.title;
     else { media.controls = true; media.playsInline = true; }
     media.src = view.url;
