@@ -39,7 +39,7 @@
     if (!selected) return;
     const source = selected.querySelector('img');
     const card = selected.closest('article');
-    image.src = source.currentSrc || source.src;
+    image.src = source.dataset.full || source.currentSrc || source.src;
     image.alt = source.alt;
     title.textContent = card.querySelector('h3')?.textContent || source.alt;
     description.textContent = card.querySelector('.card-body p, .ai-card-body p')?.textContent || '';

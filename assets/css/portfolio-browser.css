@@ -12,3 +12,10 @@
 .portfolio-result-count { margin: 0 0 22px; color: #c1c9c6; font-size: 14px; }
 .portfolio-empty { margin: 0 0 26px; color: #e9e4db; }
 @media (max-width: 600px) { .portfolio-tools { flex-basis: 100%; min-width: 0; } .portfolio-search-row { flex-wrap: wrap; } .portfolio-search-row input { flex-basis: 100%; } }
+
+#aiGrid .ai-card[hidden] { display: none; }
+#aiGrid .ai-media { aspect-ratio: 16 / 9; }
+#aiGrid video { object-fit: contain; }
+#aiGrid [data-category="Concept"] img { object-fit: contain; background: #fff; }
+#aiGrid [data-category="Concept"] img[src*="/ai-concept-"] { background: #090d0f; }
+#aiGrid [data-category="Concept"]:hover img, #aiGrid .ai-card:hover video { transform: none; }

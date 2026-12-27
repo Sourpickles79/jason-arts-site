@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const tools = document.getElementById('portfolioTools');
-  const grid = document.getElementById('portfolioGrid');
+  const grid = document.querySelector('#portfolioGrid, #aiGrid');
   if (!tools || !grid) return;
   const search = document.getElementById('portfolioSearch');
   const reset = document.getElementById('portfolioReset');
@@ -15,15 +15,21 @@
   let category = 'all';
   function update() {
     const terms = normalize(search.value).split(' ').filter(Boolean);
-    const cards = [...grid.querySelectorAll('article.card')];
+    const cards = [...grid.querySelectorAll('article.card, article.ai-card')];
     let shown = 0;
     let matched = 0;
     for (const card of cards) {
       const matchesCategory = category === 'all' || (category === '__videos__' ? card.dataset.hasVideo === 'true' : category === '__modeled__' ? card.dataset.modeled === 'true' : card.dataset.category === category);
-      const text = normalize([card.querySelector('h3')?.textContent, card.querySelector('.card-body p')?.textContent, card.dataset.category].join(' '));
+      const text = normalize([card.querySelector('h3')?.textContent, card.querySelector('.card-body p, .ai-card-body p')?.textContent, card.dataset.category].join(' '));
       const matches = matchesCategory && terms.every(term => text.includes(term));
       if (matches) matched++;
       const show = matches && matched <= limit;
+      if (show) {
+        const template = card.querySelector('template');
+        if (template) template.replaceWith(template.content);
+      } else if (!card.hidden) {
+        card.querySelector('video')?.pause();
+      }
       card.hidden = !show;
       if (show) shown++;
     }

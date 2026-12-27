@@ -16,7 +16,17 @@ export function bookCards(items) {
  return items.map((book,index)=>`<article class="book-feature${index%2?' flipped':''}" id="book-${esc((book.buyUrl.match(/\/dp\/([a-zA-Z0-9]+)/)||[])[1] || index)}"><div class="book-mockup large" style="--book-accent:${/^#[a-fA-F0-9]{3,8}$/.test(book.accent||'')?book.accent:'#d8903c'}"><div class="book-cover"><img src="${esc(asset(book.cover))}" alt="${esc(book.title)} cover" loading="lazy"></div></div><div class="book-feature-copy"><span class="category">${esc(book.type)}</span><h2>${esc(book.title)}</h2><p>${esc(book.description)}</p><div class="book-specs"><span>${esc(book.age)}</span><span>${esc(book.pages)}</span><span>${esc(book.format)}</span></div>${book.rating?`<p class="rating-line"><span class="stars">${'★'.repeat(Math.max(0,Math.min(5,Math.round(book.rating))))}${'☆'.repeat(Math.max(0,5-Math.round(book.rating)))}</span> ${Number(book.rating).toFixed(1)}${book.reviewCount?' ('+Number(book.reviewCount)+')':''}</p>`:''}<a class="button primary" href="${esc(safeLink(book.buyUrl))}" target="_blank" rel="noopener">Buy on Amazon</a>${bookPath(book)?`<a class="button secondary book-more" href="${bookPath(book)}" aria-label="Look inside ${esc(book.title)}">Look inside →</a>`:""}</div></article>`).join('\n');
 }
 export function aiCards(items) {
- return items.map(item=>`<article class="ai-card" data-category="${esc(item.type)}"><div class="ai-media">${item.kind==='video'?`<video controls preload="none" poster="${esc(asset(item.poster))}"><source src="${esc(asset(item.src))}" type="video/mp4"></video><span class="play-badge" aria-hidden="true">&#9654;</span>`:`<img src="${esc(asset(item.src))}" alt="${esc(item.title)} — AI artwork by Jason Arts" loading="lazy">`}</div><div class="ai-card-body"><span class="category">${item.type==='Short'?'AI Short':item.type==='Frame'?'Story Frame':'Concept Art'}</span><h3>${esc(item.title)}</h3><p>${esc(item.desc)}</p></div></article>`).join('\n');
+ return items.map((item,index)=>{
+  const video = item.kind === 'video';
+  const preview = asset(item.preview) || asset(video ? item.poster : item.src);
+  const media = video
+   ? `<video controls playsinline preload="none" poster="${esc(preview)}"><source src="${esc(asset(item.src))}" type="video/mp4"></video><span class="play-badge" aria-hidden="true">&#9654;</span>`
+   : `<img src="${esc(preview)}" data-full="${esc(asset(item.src))}" alt="${esc(item.title)} — AI artwork by Jason Arts" loading="lazy" decoding="async">`;
+  const label = item.type==='Short'?'AI Short':item.type==='Frame'?'Story Frame':'Concept Art';
+  // Leave later previews and video posters inert until a filter or Show more reveals them.
+  const deferred = index >= 12;
+  return `<article class="ai-card" data-category="${esc(item.type)}"${deferred?' hidden':''}><div class="ai-media">${deferred?'<template>'+media+'</template>':media}</div><div class="ai-card-body"><span class="category">${label}</span><h3>${esc(item.title)}</h3><p>${esc(item.desc)}</p></div></article>`;
+ }).join('\n');
 }
 export function replaceShowcase(html,id,markup) {
  const regex=new RegExp(`(<div\\b[^>]*id="${id}"[^>]*>)[\\s\\S]*?<\\/div><!-- ${id}-end -->`);
