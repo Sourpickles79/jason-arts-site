@@ -1,5 +1,35 @@
 window.JA_AI_ITEMS = [
   {
+    "type": "Short",
+    "kind": "video",
+    "src": "assets/videos/gables-at-dusk.mp4",
+    "poster": "assets/images/poster-gables-at-dusk.jpg",
+    "title": "Gables at Dusk",
+    "desc": "A slow orbit around a gray house follows the rooflines as warm light spills through the windows."
+  },
+  {
+    "type": "Short",
+    "kind": "video",
+    "src": "assets/videos/stone-entry.mp4",
+    "poster": "assets/images/poster-stone-entry.jpg",
+    "title": "The Stone Entry",
+    "desc": "The camera moves from the sidewalk to the front porch, bringing the stone facade and shaded doorway into view."
+  },
+  {
+    "type": "Concept",
+    "kind": "image",
+    "src": "assets/images/orb-sayr.webp",
+    "title": "Sayr — Echo and Memory",
+    "desc": "A Vellati character study for The Orb. Translucent echoes repeat Sayr’s silhouette behind layers of pale fabric and hanging metal ornaments."
+  },
+  {
+    "type": "Concept",
+    "kind": "image",
+    "src": "assets/images/orb-dagan-ryl.webp",
+    "title": "Dagan Ryl — Flame and Change",
+    "desc": "A human character study for The Orb. The ember glow along Dagan Ryl’s neck returns in his armor and the flame around his spear."
+  },
+  {
     "type": "Frame",
     "kind": "image",
     "src": "assets/images/ai-still-02.webp",
