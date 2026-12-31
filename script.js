@@ -53,7 +53,7 @@ function fallbackImage(index) {
 function cardTemplate(item, index) {
   const media = item.video
     ? `<video controls preload="none" poster="${item.image || fallbackImage(index)}"><source src="${item.video}" type="video/mp4"></video>`
-    : `<img src="${item.image || fallbackImage(index)}" alt="${item.title} - ${item.category} by Jason Arts" loading="lazy">`;
+    : `<img src="${item.image || fallbackImage(index)}"${item.fullImage ? ` data-full="${item.fullImage}"` : ""} alt="${item.title} - ${item.category} by Jason Arts" loading="lazy">`;
   return `
     <article class="card" data-category="${item.category}" data-has-video="${item.video ? "true" : "false"}" data-modeled="${item.modeled ? "true" : "false"}">
       ${media}

@@ -76,6 +76,27 @@ window.SITE_CONTENT = {
       "description": "Architectural exterior visualization by Jason, including scene setup, materials, lighting and rendering using an existing building model. Tools: 3ds Max, V-Ray, Photoshop and Deadline."
     },
     {
+      "title": "Maison Carré — Front Daylight",
+      "category": "Architecture",
+      "image": "assets/images/arch-maison-carre-daylight-preview.webp",
+      "fullImage": "assets/images/arch-maison-carre-daylight.webp",
+      "description": "Tree shadows fall across the pale brick and timber entrance in this daylight exterior rendered in Blender."
+    },
+    {
+      "title": "Maison Carré — Blue Hour",
+      "category": "Architecture",
+      "image": "assets/images/arch-maison-carre-blue-hour-preview.webp",
+      "fullImage": "assets/images/arch-maison-carre-blue-hour.webp",
+      "description": "The same front view at dusk, with warm interior light spilling onto the porch and path lights tracing the approach. Rendered in Blender."
+    },
+    {
+      "title": "Maison Carré — East Approach",
+      "category": "Architecture",
+      "image": "assets/images/arch-maison-carre-east-approach-preview.webp",
+      "fullImage": "assets/images/arch-maison-carre-east-approach.webp",
+      "description": "The east view reveals the stepped roofline and timber screen. A family and their dog on the steps give the entrance scale. Rendered in Blender."
+    },
+    {
       "title": "Lot 119 — Front",
       "category": "Architecture",
       "image": "assets/images/arch-lot-119-front.webp",
