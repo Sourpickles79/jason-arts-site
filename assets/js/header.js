@@ -20,6 +20,17 @@
       nav.insertBefore(appsLink, aboutLink || null);
     }
 
+    const portfolio = nav?.querySelector('a[href="/portfolio"]');
+    if (portfolio && !nav.querySelector('a[href="/services"]')) {
+      const services = document.createElement('a');
+      services.href = '/services';
+      services.textContent = 'Services';
+      portfolio.after(services);
+    }
+    const current = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+    if (['/architectural-visualization', '/services', '/websites', '/creative-services'].includes(current)) {
+      nav?.querySelector('a[href="/services"]')?.setAttribute('aria-current', current === '/services' ? 'page' : 'true');
+    }
     const update = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
     update();
     window.addEventListener("scroll", update, { passive: true });

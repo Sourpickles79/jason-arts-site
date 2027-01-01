@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architectural Visualization | Jason Arts</title>
+<meta name="description" content="Explore architectural renderings from Jason Arts, including residential interiors, commercial exteriors, aerials and site plans.">
+<link rel="canonical" href="https://jasonarts.com/architectural-visualization">
+<meta property="og:url" content="https://jasonarts.com/architectural-visualization">
+<meta property="og:title" content="Architectural Visualization | Jason Arts">
+<meta property="og:image" content="https://jasonarts.com/assets/images/arch-maison-carre-blue-hour.webp">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="ws-page"><a class="skip-link" href="#main">Skip to content</a><header class="site-header">
+    <a class="brand" href="/" aria-label="Jason Arts home">
+      <img src="assets/images/responsive/jason-arts-logo-132.webp" alt="" aria-hidden="true">
+      <small>Jason Arts</small>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/services" aria-current="true">Services</a>
+      <a href="/ai">AI</a>
+      <a href="/blog">Blog</a>
+      <a href="/channels">Channels</a>
+      <a href="/books">Books</a>
+      <a href="/apps">Apps</a>
+      <a href="/about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="pill" href="/?quote=architecture#contact">Request a Quote <span aria-hidden="true">-&gt;</span></a>
+  </header>
+
+
+<main id="main" class="service-hub arch-page">
+  <a href="/services" class="eyebrow">← All services</a>
+  <h1>Architectural Visualization</h1>
+  <figure class="arch-light">
+    <img src="/assets/images/arch-maison-carre-blue-hour-preview.webp" srcset="/assets/images/arch-maison-carre-blue-hour-preview.webp 720w, /assets/images/arch-maison-carre-blue-hour.webp 2160w" sizes="88vw" alt="Maison Carré with illuminated windows at blue hour">
+    <img src="/assets/images/arch-maison-carre-daylight-preview.webp" srcset="/assets/images/arch-maison-carre-daylight-preview.webp 720w, /assets/images/arch-maison-carre-daylight.webp 2160w" sizes="88vw" alt="The same front elevation in daylight">
+    <input type="range" aria-label="Compare daylight and blue hour" min="0" max="100" value="50">
+  </figure>
+  <div class="arch-caption"><span>Drag to compare daylight and blue hour</span></div>
+  <section class="arch-grid" aria-label="Architectural services">
+  <article id="interiors">
+    <img loading="lazy" src="/assets/images/personal-kitchen-3.webp" alt="Kitchen Study 3">
+    <h2>Interiors</h2><strong>From $595</strong>
+    <p>Compare cabinetry, finishes and natural light in a furnished room.</p>
+    <details><summary>What to send</summary><p>A floor plan, ceiling heights and finish references help me frame the room.</p></details>
+    <a class="quote-service" href="/?quote=interiors#contact">Request a Quote →</a>
+  </article>
+<article id="exteriors">
+    <img loading="lazy" src="/assets/images/arch-maison-carre-east-approach-preview.webp" alt="Maison Carré — East Approach">
+    <h2>Exteriors</h2><strong>From $750</strong>
+    <p>Show the building from the street with landscaping, materials and lighting in place.</p>
+    <details><summary>What to send</summary><p>Share elevations, site photos and the view you want to present.</p></details>
+    <a class="quote-service" href="/?quote=exteriors#contact">Request a Quote →</a>
+  </article>
+<article id="commercial">
+    <img loading="lazy" src="/assets/images/arch-parkland-clubhouse-front.webp" alt="Parkland Clubhouse — Front">
+    <h2>Commercial &amp; Community</h2><strong>From $850</strong>
+    <p>Show how visitors approach a clubhouse, shared amenity or commercial building.</p>
+    <details><summary>What to send</summary><p>Send the building plans, signage and details about how visitors use the space.</p></details>
+    <a class="quote-service" href="/?quote=commercial#contact">Request a Quote →</a>
+  </article>
+<article id="aerials">
+    <img loading="lazy" src="/assets/images/arch-lot-119-aerial.webp" alt="Lot 119 — Aerial">
+    <h2>Aerials &amp; Site Plans</h2><strong>From $950</strong>
+    <p>Give buyers a view of building placement, access roads and the surrounding land.</p>
+    <details><summary>What to send</summary><p>A site plan with lot boundaries, grading and proposed landscaping is a good starting point.</p></details>
+    <a class="quote-service" href="/?quote=aerials#contact">Request a Quote →</a>
+  </article>
+  <article class="arch-end"><h2>Have plans in hand?</h2><p>Tell me about your project, the views you need and your deadline. Let me know if you have CAD files, a 3D model, photographs or sketches.</p><p>I’ll confirm the modeling work, final images, revisions and price in your quote.</p><a class="quote-service" href="/?quote=architecture#contact">Request a Quote →</a></article>
+  </section>
+</main>
+<footer class="footer">
+    <div class="brand"><img src="assets/images/responsive/jason-arts-logo-132.webp" alt="" aria-hidden="true"><small>Jason Arts</small></div>
+    <p>© 2027 Jason Arts. All rights reserved.</p>
+  </footer>
+<script src="/assets/js/header.js"></script>
+<script>
+  const comparison = document.querySelector('.arch-light input');
+  function showLight() {
+    comparison.parentElement.style.setProperty('--day', comparison.value + '%');
+    comparison.setAttribute('aria-valuetext', comparison.value + '% daylight');
+  }
+  comparison.addEventListener('input', showLight);
+  showLight();
+</script></body></html>

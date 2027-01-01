@@ -9,7 +9,7 @@ const reply = (data, status = 200) => Response.json(data, { status, headers: COR
 export function pagePath(value) {
   if (typeof value !== 'string' || value.length > 180 || !value.startsWith('/')) return null;
   let path = value.split(/[?#]/)[0].toLowerCase().replace(/\/+/g, '/').replace(/\/index\.html?$/, '').replace(/\.html?$/, '').replace(/\/$/, '') || '/';
-  if (/^\/(?:|about|ai|apps|blog|books|channels|cozy|creative-services|game|music|orb|portfolio|corgo)$/.test(path)) return path;
+  if (/^\/(?:|about|ai|apps|blog|books|channels|cozy|creative-services|architectural-visualization|services|websites|game|music|orb|portfolio|corgo)$/.test(path)) return path;
   if (/^\/books\/[a-z0-9-]{1,80}$/.test(path)) return path;
   if (/^\/blog-[a-z0-9-]{1,120}$/.test(path)) return path;
   if (/^\/demos\/(bookstore|home-renovation|law-office|pizzeria)(\/(events|projects|practice-areas|menu))?$/.test(path)) return path;
@@ -42,6 +42,8 @@ export function destinationFor(value) {
     if (SITE_HOSTS.has(u.hostname)) {
       if (u.pathname.includes('/download/') || /\.(zip|pdf)$/i.test(u.pathname)) return 'Download';
       if (u.pathname.includes('/play/') || pagePath(u.pathname) === '/corgo' || pagePath(u.pathname) === '/game') return 'Game';
+      if (u.pathname === '/websites' && ['#preview','#pricing'].includes(u.hash)) return 'Website ' + u.hash.slice(1);
+      if (/^\/demos\/(home-renovation|bookstore|pizzeria|law-office|aurevia)\/?$/.test(u.pathname)) return 'Demo: ' + u.pathname.split('/')[2];
       if (u.hash === '#contact') return 'Contact';
       const path = pagePath(u.pathname);
       return path ? `Site: ${path}` : null;
@@ -109,7 +111,7 @@ export async function handleAudience(request, env) {
   const page = pagePath(body.page);
   const event = body.event;
   if (!page || !['view', 'engaged', 'click', 'lead'].includes(event) || typeof body.id !== 'string' || !/^[a-zA-Z0-9_-]{16,80}$/.test(body.id)) return reply({ error: 'Invalid event.' }, 400);
-  if (event === 'lead' && (page !== '/' || body.target !== 'contact-form')) return reply({ error: 'Invalid contact event.' }, 400);
+  if (event === 'lead' && (!['/', '/websites'].includes(page) || body.target !== 'contact-form')) return reply({ error: 'Invalid contact event.' }, 400);
   const target = event === 'click' ? destinationFor(body.target) : '';
   if (event === 'click' && !target) return reply({ error: 'Invalid destination.' }, 400);
   const ua = request.headers.get('User-Agent') || '';

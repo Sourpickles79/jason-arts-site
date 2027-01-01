@@ -468,7 +468,7 @@ function canonicalSitePagePath(rawPath) {
 
   const sitePages = new Set([
     "/", "/about", "/ai", "/apps", "/blog", "/books", "/channels",
-    "/cozy", "/creative-services", "/game", "/music", "/orb", "/portfolio"
+    "/cozy", "/creative-services", "/architectural-visualization", "/services", "/websites", "/game", "/music", "/orb", "/portfolio"
   ]);
   if (sitePages.has(path)) return path;
 

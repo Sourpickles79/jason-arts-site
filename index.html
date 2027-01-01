@@ -143,6 +143,7 @@
 <article class="card" data-category="Product Visualization" data-has-video="false" data-modeled="true"><img src="/assets/images/ashby-cabinet-bed.webp" srcset="/assets/images/responsive/ashby-cabinet-bed-480.webp 480w, /assets/images/responsive/ashby-cabinet-bed-960.webp 960w, /assets/images/ashby-cabinet-bed.webp 1200w" sizes="(max-width: 900px) 88vw, 35vw" alt="Ashby Cabinet Bed - Product Visualization by Jason Arts" loading="lazy"><div class="card-body"><span class="category">Product Visualization</span><h3>Ashby Cabinet Bed</h3><p>Jason modeled the cabinet bed and created the complete product visualization, including the scene, materials, lighting and final render. Tools: 3ds Max, V-Ray, Photoshop and Deadline.</p></div></article></div><!-- portfolioGrid-end -->
     </section>
 
+    <section class="ws ws-split" id="website-design"><div><p class="eyebrow">Website design &amp; hosting</p><h2>Your business deserves a professional website.</h2><p>I’ll design your site, look after your domain and hosting, and keep your work up to date.</p><strong>Starting at $99/month + $299 setup</strong><div class="ws-actions"><a class="button primary" href="/websites">Explore Website Services</a><a href="/websites#examples">View Website Examples →</a></div></div><a class="ws-devices" href="/websites#examples" aria-label="Browse desktop and phone examples"><img loading="lazy" width="1360" height="860" src="/assets/products/home-renovation1360.webp" alt="Northline Renovation desktop concept"><img loading="lazy" width="390" height="844" src="/assets/products/home-renovation390.webp" alt="Northline on a phone"></a></section>
     <section class="section music-section" id="music" aria-labelledby="home-channels-heading">
       <div class="section-heading" id="films">
         <p class="eyebrow">Beyond the Portfolio</p>
@@ -187,11 +188,11 @@
         <div class="creative-services-cta__tags" aria-label="Available creative services">
           <span>AI Video</span>
           <span>Images & Graphics</span>
-          <span>Website Design</span>
-          <span>3D Visualization</span>
+          <span><a href="/websites">Website Design ↗</a></span>
+          <span><a href="/architectural-visualization">Architectural Visualization</a></span>
         </div>
         <div class="creative-services-cta__actions">
-          <a class="button primary" href="/creative-services">View Creative Services</a>
+          <a class="button primary" href="/services">View All Services</a>
           <a class="button secondary" href="#contact">Start a Project</a>
         </div>
       </div>
@@ -205,7 +206,7 @@
         <p>For professional 3D work, AI films, creative collaborations, or future employment conversations, reach out directly.</p>
       </div>
       <div class="contact-panel">
-        <form class="contact-form" id="contactForm" action="https://formspree.io/f/xbdnrdba" method="POST">
+        <p><a href="/websites#preview">Looking for a business website? Request a free preview →</a></p><form class="contact-form" id="contactForm" action="https://formspree.io/f/xbdnrdba" method="POST">
           <label for="contactName">Name</label>
           <input id="contactName" type="text" name="name" autocomplete="name" placeholder="Your name" required>
           <label for="contactEmail">Email</label>
@@ -235,8 +236,27 @@
       const form = document.getElementById("contactForm");
       const status = document.getElementById("formStatus");
       if (!form) return;
+      const requests = {
+  "interiors": "Interiors",
+  "exteriors": "Exteriors",
+  "commercial": "Commercial & Community",
+  "aerials": "Aerials & Site Plans",
+  "walkthrough": "Architectural Animation",
+  "architecture": "Architectural Visualization",
+  "furniture": "Furniture Visualization",
+  "products": "Product Advertising & Animation"
+};
+      const topic = new URLSearchParams(location.search).get('quote');
+      const message = form.querySelector('#contactMessage');
+      if (Object.hasOwn(requests, topic) && !message.value) {
+        message.value = "I'd like a quote for " + requests[topic] + ".\n\n";
+      }
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+          status.textContent = 'Local preview only. No message was sent.';
+          return;
+        }
         const submitBtn = form.querySelector("button[type=submit]");
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
